@@ -18,7 +18,7 @@ export function Footer() {
               PRAJWAL
             </span>
             <p className="text-xs text-zinc-500 mt-1 max-w-md">
-              AI/ML & Full-Stack Engineer &bull; Data & Business Analyst &bull; Keynote Speaker
+              Software Engineer | AI/ML Engineer &bull; Final-year CSE Student (2027)
             </p>
           </div>
 
@@ -29,8 +29,8 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-full bg-white/5 hover:bg-[#0077b5]/20 hover:text-[#0077b5] transition-colors"
-              aria-label="LinkedIn Profile (8K+ Followers)"
-              title="LinkedIn (8K+)"
+              aria-label="LinkedIn Profile (10,000+ Followers)"
+              title="LinkedIn (10,000+)"
             >
               <BrandIcons.Linkedin className="w-4 h-4" />
             </a>
@@ -83,8 +83,7 @@ export function Footer() {
             </h2>
             <ul className="space-y-2">
               <li><Link href="/who" className="hover:text-white hover:underline text-[#E50914] font-semibold">Who&apos;s Watching? Selector</Link></li>
-              <li><Link href="/recruiter?season=aiml" className="hover:text-white hover:underline">Recruiter (Season 1 AI/ML)</Link></li>
-              <li><Link href="/recruiter?season=data_ba" className="hover:text-white hover:underline">Recruiter (Season 2 Data BA)</Link></li>
+              <li><Link href="/recruiter" className="hover:text-white hover:underline">Recruiter Hub</Link></li>
               <li><Link href="/browse" className="hover:text-white hover:underline">Just Browsing (The Show)</Link></li>
               <li><Link href="/sessions" className="hover:text-white hover:underline">Book a Session</Link></li>
               <li><Link href="/network" className="hover:text-white hover:underline">Networker Hub</Link></li>
@@ -110,23 +109,13 @@ export function Footer() {
             </h2>
             <ul className="space-y-2">
               <li>
-                <a href="/resumes/Prajwalkumar_Madiwal_AIML_FullStack_Resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                  AI/ML & Full-Stack Resume (PDF)
+                <a href="/resumes/Prajwalkumar_Madiwal_Resume.pdf" download="Prajwalkumar_Madiwal_Resume.pdf" className="hover:text-white hover:underline">
+                  Resume (PDF &bull; Updated Dec 2026)
                 </a>
               </li>
               <li>
-                <a href="/resumes/Prajwalkumar_Madiwal_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                  Data Scientist & Business Resume (PDF)
-                </a>
-              </li>
-              <li>
-                <a href="/resumes/Prajwalkumar_Madiwal_Complete_Portfolio.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                  Complete Portfolio Dossier (Both Resumes)
-                </a>
-              </li>
-              <li>
-                <a href="/resumes/Prajwalkumar_Madiwal_Speaker_Kit.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                  Official Speaker Kit (PDF)
+                <a href="https://doi.org/10.5281/zenodo.25590449" target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                  Published Paper (DOI)
                 </a>
               </li>
               <li>

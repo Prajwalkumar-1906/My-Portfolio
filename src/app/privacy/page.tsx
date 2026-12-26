@@ -105,7 +105,7 @@ export default function PrivacyPage() {
           </section>
 
           <div className="pt-4 text-xs text-zinc-500 border-t border-white/5">
-            Last Updated: October 2026 • Direct inquiries: <a href="mailto:pkm.digi@gmail.com" className="text-[#E50914] underline">pkm.digi@gmail.com</a>
+            Last Updated: Dec 2026 • Direct inquiries: <a href="mailto:pkm.digi@gmail.com" className="text-[#E50914] underline">pkm.digi@gmail.com</a>
           </div>
         </div>
       </main>

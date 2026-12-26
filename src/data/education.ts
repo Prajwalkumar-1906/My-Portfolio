@@ -4,60 +4,84 @@ export interface EducationItem {
   degree: string;
   field: string;
   period: string;
-  grade?: string;
+  grade: string;
   coursework?: string[];
   website: string;
   image: string;
   badge: string;
-  // Flag for missing details note
-  hasPendingDetails?: boolean;
 }
 
 export const EDUCATION: EducationItem[] = [
   {
     id: "rrce",
-    institution: "Rajarajeswari College of Engineering (RRCE)",
-    degree: "Bachelor of Engineering (B.E.)",
+    institution: "Rajarajeswari College of Engineering, Bengaluru",
+    degree: "B.E. in Computer Science & Engineering",
     field: "Computer Science & Engineering",
-    period: "2023 - 2027",
-    grade: "CGPA 7.7 / 10",
+    period: "2023 – 2027",
+    grade: "CGPA: 7.8",
     coursework: [
-      "Machine Learning",
-      "Data Structures & Algorithms",
-      "Database Management Systems",
+      "Data Structures and Algorithms",
+      "OOP",
+      "DBMS",
       "Operating Systems",
-      "Computer Networks",
-      "Web Technologies",
-      "Statistics & Probability",
-      "Data Mining"
+      "Computer Networks"
     ],
     website: "https://www.rrce.org/",
     image: "/assets/webp/RRCE.webp",
-    badge: "Graduating 2027"
+    badge: "CGPA: 7.8"
   },
   {
     id: "tungal",
-    institution: "Tungal PU College, Vijayapura",
-    degree: "Senior Secondary (XII)",
-    field: "Science Stream (PCMB)",
-    period: "2021 - 2023",
+    institution: "Tungal PU Science College",
+    degree: "PUC, Karnataka State Board",
+    field: "Science",
+    period: "2021 – 2023",
     grade: "82%",
-    coursework: ["Physics", "Chemistry", "Mathematics", "Biology", "English", "Kannada"],
     website: "https://www.tungalschools.com/",
     image: "/assets/webp/Tungal.webp",
-    badge: "82% Distinction"
+    badge: "82%"
   },
   {
-    id: "sathya-sai-grama",
-    institution: "Sathya Sai Grama",
-    degree: "Foundational Schooling",
-    field: "General Education & Value Systems",
-    // TODO: add details - exact years and details not provided in source resume
-    period: "Foundational Years",
-    hasPendingDetails: true,
+    id: "sathya-sai-vidya-kendra",
+    institution: "Sri Sathya Sai Loka Seva Vidya Kendra",
+    degree: "Class 10, CBSE",
+    field: "CBSE Curriculum",
+    period: "2021",
+    grade: "81%",
     website: "https://www.sathyasaigrama.com/",
     image: "/assets/webp/Sathya_sai_grama.webp",
-    badge: "Foundational Campus"
+    badge: "81%"
+  }
+];
+
+export interface PublicationItem {
+  id: string;
+  title: string;
+  authors: string;
+  journal: string;
+  volumeIssuePages: string;
+  date: string;
+  doi: string;
+  doiUrl: string;
+  highlights: string[];
+}
+
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    id: "crop-selection-dss",
+    title:
+      "An Intelligent Decision Support System for Crop Selection Based on Market Trends and Environmental Factors",
+    authors:
+      "A. Richard Williams, Premkumar B. K., Beeresh S., Prajwalkumar M.*, Rahul G. (*Corresponding author)",
+    journal: "International Journal of Scientific Research and Technology",
+    volumeIssuePages: "3(12), 720–726",
+    date: "Dec 2026",
+    doi: "10.5281/zenodo.25590449",
+    doiUrl: "https://doi.org/10.5281/zenodo.25590449",
+    highlights: [
+      "Proposed an explainable framework combining agro-climatic data with market-price forecasting to rank crops by expected net profit.",
+      "Designed a hybrid ML architecture: Random Forest for crop classification, XGBoost and ANN for yield and price regression, SHAP for transparency."
+    ]
   }
 ];
 
@@ -65,23 +89,29 @@ export interface CertificationItem {
   id: string;
   issuer: string;
   title: string;
-  year?: string;
-  category: 'AI' | 'Cloud' | 'Business' | 'Data';
+  category: 'AI' | 'Programming';
   badgeColor: string;
 }
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: "anthropic-ai",
+    id: "google-intro-genai",
+    issuer: "Google",
+    title: "Introduction to Generative AI",
+    category: "AI",
+    badgeColor: "bg-blue-950/60 text-blue-400 border-blue-800/50"
+  },
+  {
+    id: "anthropic-ai-fluency",
     issuer: "Anthropic",
-    title: "AI Fluency: Frameworks and Foundations",
+    title: "AI Fluency: Framework & Foundations",
     category: "AI",
     badgeColor: "bg-red-950/60 text-red-400 border-red-800/50"
   },
   {
-    id: "google-gemini",
+    id: "google-gemini-app",
     issuer: "Google",
-    title: "Gemini Enterprise Application",
+    title: "Create your First Gemini Application",
     category: "AI",
     badgeColor: "bg-blue-950/60 text-blue-400 border-blue-800/50"
   },
@@ -93,34 +123,10 @@ export const CERTIFICATIONS: CertificationItem[] = [
     badgeColor: "bg-emerald-950/60 text-emerald-400 border-emerald-800/50"
   },
   {
-    id: "oracle-cloud",
-    issuer: "Oracle",
-    title: "Oracle Cloud Infrastructure (OCFA)",
-    category: "Cloud",
-    badgeColor: "bg-amber-950/60 text-amber-400 border-amber-800/50"
-  },
-  {
-    id: "salesforce-crm",
-    issuer: "Salesforce",
-    title: "Sales & Business (CRM) Development Fundamentals",
-    year: "2026",
-    category: "Business",
-    badgeColor: "bg-cyan-950/60 text-cyan-400 border-cyan-800/50"
-  },
-  {
-    id: "excel-business",
-    issuer: "Coursera / Macquarie University",
-    title: "Excel Skills for Business",
-    year: "2026",
-    category: "Data",
-    badgeColor: "bg-green-950/60 text-green-400 border-green-800/50"
-  },
-  {
-    id: "google-marketing",
-    issuer: "Google",
-    title: "Fundamentals of Digital Marketing",
-    year: "2025",
-    category: "Business",
+    id: "upgrad-python",
+    issuer: "upGrad",
+    title: "Introduction to Python",
+    category: "Programming",
     badgeColor: "bg-purple-950/60 text-purple-400 border-purple-800/50"
   }
 ];
@@ -130,50 +136,32 @@ export interface AchievementItem {
   title: string;
   subtitle: string;
   description: string;
-  iconType: 'trophy' | 'award' | 'code' | 'users' | 'heart' | 'mic';
+  iconType: 'trophy' | 'code' | 'users' | 'heart' | 'mic';
 }
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    id: "vibe2ship",
-    title: "Top 5 / 30+ Teams Finalist",
-    subtitle: "Coding Ninjas Vibe2ship Hackathon",
-    description: "Built the Community Hero rapid-assistance platform in a 36-hour sprint, competing against premier collegiate engineering teams.",
+    id: "hackathons-leetcode",
+    title: "Top 5 Hackathon Finish & 70+ LeetCode",
+    subtitle: "Competitive & Algorithmic Problem Solving",
+    description:
+      "Top 5 finish in one of 2 hackathons attended; solved 70+ LeetCode problems.",
     iconType: "trophy"
   },
   {
-    id: "techpitch",
-    title: "Runner-Up, TechPitch RRCE",
-    subtitle: "SMS-Based Payment System",
-    description: "Recognized for innovative cryptographic offline tokenization design enabling digital transactions without mobile internet.",
-    iconType: "award"
-  },
-  {
-    id: "dream-den-lead",
-    title: "Marketing Head & Community Manager",
-    subtitle: "Dream Den Club & Enterprise Cell",
-    description: "Organized GenAI workshop for 100+ students and directed a 12-member committee hosting an inter-college B-plan competition with 300+ attendees.",
-    iconType: "users"
-  },
-  {
-    id: "leetcode",
-    title: "30+ LeetCode Problems Solved",
-    subtitle: "Algorithmic Problem Solving",
-    description: "Consistent problem solver honing Data Structures & Algorithms across graph traversal, dynamic programming, and heaps.",
-    iconType: "code"
-  },
-  {
-    id: "social-impact",
-    title: "Community Volunteer & Fundraiser",
-    subtitle: "One World One Family & Annapurna Trust",
-    description: "Coordinated volunteer drives raising over Rs. 50,000 for local children's education; supported morning nutrition programs.",
-    iconType: "heart"
-  },
-  {
-    id: "speaker-creator",
-    title: "Public Speaker & Content Creator",
-    subtitle: "8K+ Followers on LinkedIn",
-    description: "Regular speaker at technical symposiums, youth assemblies, and colleges; sharing insights on AI, business models, and career design.",
+    id: "linkedin-content",
+    title: "10,000+ Followers on LinkedIn",
+    subtitle: "Technical Content Marketing, Freelancer, Speaker & Mentor",
+    description:
+      "Technical content marketing on LinkedIn with 10,000+ followers; freelancer, speaker and mentor.",
     iconType: "mic"
+  },
+  {
+    id: "community",
+    title: "Community & Volunteering",
+    subtitle: "One World One Family Mission, GDG Bengaluru & AIXchange",
+    description:
+      "Member of One World One Family Mission (non-profit) and GDG Bengaluru; volunteer at AIXchange Meetup Community; regular at tech conferences and workshops.",
+    iconType: "heart"
   }
 ];

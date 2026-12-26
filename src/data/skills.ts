@@ -3,7 +3,7 @@ export interface SkillCategory {
   name: string;
   skills: {
     name: string;
-    usedIn?: string; // Associated project id
+    usedIn?: string;
     isPrimary?: boolean;
   }[];
 }
@@ -14,112 +14,100 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     name: "Languages",
     skills: [
       { name: "Python", usedIn: "placewise", isPrimary: true },
-      { name: "JavaScript / TypeScript", usedIn: "chukta", isPrimary: true },
-      { name: "SQL", usedIn: "customer-retention-engine", isPrimary: true },
-      { name: "C", isPrimary: false }
+      { name: "JavaScript", isPrimary: true },
+      { name: "TypeScript", usedIn: "chukta", isPrimary: true },
+      { name: "SQL", usedIn: "preppilot", isPrimary: true }
     ]
   },
   {
     id: "aiml",
-    name: "AI & Machine Learning",
+    name: "AI/ML",
     skills: [
+      { name: "Machine Learning", usedIn: "placewise", isPrimary: true },
+      { name: "Model Evaluation", usedIn: "placewise", isPrimary: true },
+      { name: "Scikit-learn", usedIn: "placewise", isPrimary: true },
       { name: "PyTorch", isPrimary: true },
-      { name: "scikit-learn", usedIn: "placewise", isPrimary: true },
-      { name: "XGBoost", usedIn: "placewise", isPrimary: true },
-      { name: "SHAP (Explainable AI)", usedIn: "placewise", isPrimary: true },
-      { name: "Fairlearn (Fairness ML)", usedIn: "placewise", isPrimary: true },
-      { name: "TensorFlow", isPrimary: false },
-      { name: "Hugging Face Transformers", isPrimary: true },
-      { name: "LangChain", isPrimary: true },
+      { name: "Pandas", isPrimary: false },
+      { name: "NumPy", isPrimary: false }
+    ]
+  },
+  {
+    id: "genai",
+    name: "Generative AI",
+    skills: [
+      { name: "LLM API Integration", usedIn: "preppilot", isPrimary: true },
       { name: "Prompt Engineering", isPrimary: true },
-      { name: "OpenCV", isPrimary: false },
-      { name: "NumPy & pandas", usedIn: "customer-retention-engine", isPrimary: true }
+      { name: "RAG", isPrimary: true },
+      { name: "ChromaDB", isPrimary: false },
+      { name: "Pinecone", isPrimary: false },
+      { name: "LangChain", isPrimary: true },
+      { name: "LangGraph", isPrimary: false },
+      { name: "MCP", isPrimary: false }
     ]
   },
   {
-    id: "fullstack",
-    name: "Full-Stack Development",
+    id: "web",
+    name: "Web",
     skills: [
+      { name: "HTML", isPrimary: false },
+      { name: "CSS", isPrimary: false },
+      { name: "React.js", usedIn: "preppilot", isPrimary: true },
       { name: "Next.js", usedIn: "chukta", isPrimary: true },
-      { name: "React.js", usedIn: "community-hero", isPrimary: true },
-      { name: "Node.js & Express.js", usedIn: "chukta", isPrimary: true },
-      { name: "REST APIs", usedIn: "chukta", isPrimary: true },
-      { name: "Socket.IO (Real-time)", usedIn: "chukta", isPrimary: true },
-      { name: "HTML5 / Modern CSS", isPrimary: false }
+      { name: "Responsive Design", isPrimary: false },
+      { name: "Node.js", usedIn: "chukta", isPrimary: true },
+      { name: "Express.js", usedIn: "chukta", isPrimary: true },
+      { name: "FastAPI", usedIn: "placewise", isPrimary: true },
+      { name: "REST APIs", usedIn: "placewise", isPrimary: true },
+      { name: "Authentication", usedIn: "chukta", isPrimary: false }
     ]
   },
   {
-    id: "data_bi",
-    name: "Data Analytics & BI",
-    skills: [
-      { name: "Power BI", isPrimary: true },
-      { name: "Tableau", isPrimary: false },
-      { name: "MS Excel (VLOOKUP, Pivot, Dashboards)", usedIn: "galaxy-systems", isPrimary: true },
-      { name: "Data Cleaning & Wrangling", usedIn: "ksst", isPrimary: true },
-      { name: "Matplotlib & Seaborn", isPrimary: false },
-      { name: "Statsmodels", isPrimary: false }
-    ]
-  },
-  {
-    id: "databases",
-    name: "Databases & Caching",
+    id: "databases_cloud_devops",
+    name: "Databases, Cloud & DevOps",
     skills: [
       { name: "PostgreSQL", usedIn: "chukta", isPrimary: true },
-      { name: "Redis", usedIn: "chukta", isPrimary: true },
-      { name: "MongoDB", usedIn: "community-hero", isPrimary: false },
-      { name: "MySQL / MS SQL Server", isPrimary: false }
+      { name: "MongoDB", isPrimary: false },
+      { name: "AWS", isPrimary: false },
+      { name: "Docker", usedIn: "placewise", isPrimary: true },
+      { name: "CI/CD", isPrimary: false },
+      { name: "Git", isPrimary: true },
+      { name: "GitHub", isPrimary: true }
     ]
   },
   {
-    id: "devops",
-    name: "Tools & DevOps",
+    id: "data_analysis",
+    name: "Data Analysis",
     skills: [
-      { name: "Git / GitHub", isPrimary: true },
-      { name: "Docker", usedIn: "chukta", isPrimary: true },
-      { name: "CI/CD (GitHub Actions)", usedIn: "placewise", isPrimary: true },
-      { name: "Postman", isPrimary: false },
-      { name: "Jupyter", isPrimary: false },
-      { name: "AWS Basics", isPrimary: false }
+      { name: "Excel", isPrimary: false },
+      { name: "Power BI", isPrimary: false },
+      { name: "Data Visualisation", isPrimary: false },
+      { name: "Statistics", isPrimary: false }
     ]
   },
   {
-    id: "stats_ml",
-    name: "ML & Statistics Concepts",
+    id: "core_concepts",
+    name: "Core Concepts",
     skills: [
-      { name: "Regression & Classification", usedIn: "customer-retention-engine", isPrimary: true },
-      { name: "Clustering", isPrimary: false },
-      { name: "Hypothesis & A/B Testing", isPrimary: true },
-      { name: "NLP (TF-IDF, Sentiment Analysis)", isPrimary: true },
-      { name: "Explainable AI (SHAP)", usedIn: "placewise", isPrimary: true },
-      { name: "Fairness-Aware Machine Learning", usedIn: "placewise", isPrimary: true }
-    ]
-  },
-  {
-    id: "bizdev",
-    name: "Business Development & Sales",
-    skills: [
-      { name: "Lead Generation", usedIn: "galaxy-systems", isPrimary: true },
-      { name: "LinkedIn Sales Navigator", usedIn: "galaxy-systems", isPrimary: true },
-      { name: "Market & Competitor Research", usedIn: "dream-den", isPrimary: true },
-      { name: "Pitch Decks & Client Presentations", usedIn: "galaxy-systems", isPrimary: true },
-      { name: "CRM (Salesforce, Zoho)", isPrimary: false },
-      { name: "Cold Outreach & Negotiation", isPrimary: true }
-    ]
-  },
-  {
-    id: "core_cs",
-    name: "Core Computer Science",
-    skills: [
-      { name: "Data Structures & Algorithms (DSA)", isPrimary: true },
-      { name: "Object-Oriented Programming (OOP)", isPrimary: true },
-      { name: "Database Management Systems (DBMS)", isPrimary: true },
-      { name: "Operating Systems (OS)", isPrimary: false },
+      { name: "Data Structures and Algorithms", isPrimary: true },
+      { name: "OOP", isPrimary: true },
+      { name: "DBMS", isPrimary: true },
+      { name: "Operating Systems", isPrimary: false },
       { name: "Computer Networks", isPrimary: false }
+    ]
+  },
+  {
+    id: "soft_skills",
+    name: "Soft Skills",
+    skills: [
+      { name: "Problem Solving", isPrimary: true },
+      { name: "Communication", isPrimary: true },
+      { name: "Teamwork", isPrimary: false },
+      { name: "Leadership", isPrimary: true },
+      { name: "Adaptability", isPrimary: false }
     ]
   }
 ];
 
-// Flat list for 3D Globe visualization with coordinates & relevance
 export interface GlobeSkill {
   name: string;
   category: string;
@@ -128,23 +116,23 @@ export interface GlobeSkill {
 
 export const GLOBE_SKILLS: GlobeSkill[] = [
   { name: "Python", category: "Languages", size: 1.4 },
-  { name: "PyTorch", category: "AI/ML", size: 1.3 },
-  { name: "Next.js", category: "Full-Stack", size: 1.3 },
-  { name: "TypeScript", category: "Languages", size: 1.2 },
-  { name: "SHAP AI", category: "AI/ML", size: 1.2 },
-  { name: "SQL", category: "Data", size: 1.2 },
-  { name: "Power BI", category: "Data", size: 1.2 },
-  { name: "PostgreSQL", category: "Database", size: 1.1 },
-  { name: "Redis", category: "Database", size: 1.1 },
-  { name: "Docker", category: "DevOps", size: 1.1 },
+  { name: "TypeScript", category: "Languages", size: 1.3 },
+  { name: "React.js", category: "Web", size: 1.3 },
+  { name: "Next.js", category: "Web", size: 1.3 },
+  { name: "FastAPI", category: "Web", size: 1.2 },
+  { name: "PostgreSQL", category: "Databases", size: 1.2 },
+  { name: "PyTorch", category: "AI/ML", size: 1.2 },
+  { name: "Scikit-learn", category: "AI/ML", size: 1.2 },
   { name: "XGBoost", category: "AI/ML", size: 1.2 },
+  { name: "SHAP", category: "AI/ML", size: 1.1 },
   { name: "Fairlearn", category: "AI/ML", size: 1.1 },
-  { name: "React", category: "Full-Stack", size: 1.2 },
-  { name: "Socket.IO", category: "Full-Stack", size: 1.0 },
-  { name: "LangChain", category: "AI/ML", size: 1.1 },
-  { name: "Excel BI", category: "Data", size: 1.1 },
-  { name: "Sales Nav", category: "BizDev", size: 1.1 },
-  { name: "Public Speaking", category: "Speaking", size: 1.3 },
-  { name: "DSA", category: "Core CS", size: 1.2 },
-  { name: "CI/CD", category: "DevOps", size: 1.0 }
+  { name: "LangChain", category: "GenAI", size: 1.1 },
+  { name: "LangGraph", category: "GenAI", size: 1.0 },
+  { name: "RAG", category: "GenAI", size: 1.2 },
+  { name: "MCP", category: "GenAI", size: 1.0 },
+  { name: "Docker", category: "DevOps", size: 1.1 },
+  { name: "AWS", category: "Cloud", size: 1.0 },
+  { name: "Node.js", category: "Web", size: 1.1 },
+  { name: "SQL", category: "Languages", size: 1.1 },
+  { name: "DSA", category: "Core CS", size: 1.2 }
 ];

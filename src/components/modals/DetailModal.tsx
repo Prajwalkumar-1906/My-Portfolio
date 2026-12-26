@@ -24,7 +24,7 @@ export interface ModalDetails {
   githubUrl?: string;
   externalUrl?: string;
   liveUrl?: string;
-  architectureDiagram?: 'placewise' | 'chukta' | 'retention' | 'generic';
+  architectureDiagram?: 'placewise' | 'chukta' | 'preppilot' | 'retention' | 'generic';
   badges?: string[];
 }
 

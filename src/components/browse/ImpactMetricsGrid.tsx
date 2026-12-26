@@ -15,7 +15,7 @@ export function ImpactMetricsGrid() {
             MEASURED IMPACT & TRACK RECORD
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400">
-            Real metrics documented across engineering execution, student mentorship, and business development. Zero inflated figures.
+            Metrics documented on the Dec 2026 resume across engineering, leadership, and community.
           </p>
         </div>
       </div>

@@ -82,7 +82,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="text-white hover:text-[#0A66C2] transition-colors"
                     >
-                      linkedin.com/in/prajwalkumarm (8K+ Followers)
+                      linkedin.com/in/prajwalkumarm (10,000+ Followers)
                     </a>
                   </div>
                 </div>

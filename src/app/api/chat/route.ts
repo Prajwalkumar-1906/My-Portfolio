@@ -54,7 +54,7 @@ Knowledge Context:
 ${JSON.stringify(knowledge.faq)}
         `.trim();
 
-        const modelName = process.env.GEMINI_MODEL || "gemini-1.5-flash";
+        const modelName = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
         const geminiRes = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`,
           {

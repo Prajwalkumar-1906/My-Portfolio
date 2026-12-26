@@ -17,8 +17,8 @@ export function ShareModal({ isOpen, onClose }: ShareModalProps) {
   const [hasNativeShare, setHasNativeShare] = useState(false);
   const qrCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const portfolioUrl = typeof window !== "undefined" ? window.location.origin : "https://prajwalkumar-madiwal.vercel.app";
-  const shareText = "Explore Prajwalkumar Madiwal's world-class Netflix-style 3D interactive portfolio — AI/ML, Full-Stack & Keynotes:";
+  const portfolioUrl = typeof window !== "undefined" ? window.location.origin : "https://prajwalkumar-portfolio.vercel.app";
+  const shareText = "Explore Prajwalkumar Madiwal's interactive portfolio — Software Engineer | AI/ML Engineer:";
 
   useEffect(() => {
     if (typeof window !== "undefined" && typeof navigator !== "undefined" && "share" in navigator) {

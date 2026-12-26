@@ -4,6 +4,7 @@ import "./globals.css";
 import { ChatWidget } from "@/components/ai/ChatWidget";
 import { CommandPalette } from "@/components/modals/CommandPalette";
 import { EasterEggListener } from "@/components/ui/EasterEggListener";
+import { PROFILE, SITE_URL } from "@/data/profile";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -19,47 +20,50 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://prajwalkumar-madiwal.vercel.app"),
-  title: {
-    default: "PRAJWAL | Streaming Interactive Portfolio | Prajwalkumar Madiwal",
-    template: "%s | Prajwalkumar Madiwal"
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: SITE_URL
   },
-  description: "World-class, Netflix-style 3D interactive portfolio for Prajwalkumar Madiwal — Final-Year CSE, AI/ML & Full-Stack Engineer, Data & Business Analyst, and Public Speaker.",
+  title: {
+    default: `${PROFILE.fullName} | ${PROFILE.title}`,
+    template: `%s | ${PROFILE.fullName}`
+  },
+  description: PROFILE.summary,
   keywords: [
     "Prajwalkumar Madiwal",
-    "Prajwal Madiwal",
-    "AI/ML Engineer Bengaluru",
+    "Software Engineer",
+    "AI/ML Engineer",
     "Full-Stack Developer",
-    "ABB AI Intern",
+    "ABB Project Intern",
     "RRCE Computer Science",
-    "Data Analyst",
-    "Public Speaker Bengaluru",
     "PlaceWise",
-    "Chukta"
+    "Chukta",
+    "PrepPilot",
+    "Generative AI"
   ],
-  authors: [{ name: "Prajwalkumar Madiwal", url: "https://www.linkedin.com/in/prajwalkumarm/" }],
-  creator: "Prajwalkumar Madiwal",
+  authors: [{ name: PROFILE.fullName, url: PROFILE.linkedin }],
+  creator: PROFILE.fullName,
   openGraph: {
     type: "profile",
     locale: "en_US",
-    url: "https://prajwalkumar-madiwal.vercel.app",
-    title: "PRAJWAL | The Interactive Show | Prajwalkumar Madiwal",
-    description: "Streaming-inspired 3D portfolio featuring AI/ML systems, Full-Stack applications, and Keynote masterclasses.",
-    siteName: "Prajwalkumar Madiwal Portfolio",
+    url: SITE_URL,
+    title: `${PROFILE.fullName} | ${PROFILE.title}`,
+    description: PROFILE.summary,
+    siteName: `${PROFILE.fullName} Portfolio`,
     images: [
       {
-        url: "/assets/webp/prajwal_hero.webp",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Prajwalkumar Madiwal Keynote Speaker & Engineer"
+        alt: `${PROFILE.fullName} — ${PROFILE.title}`
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prajwalkumar Madiwal | Interactive Portfolio",
-    description: "Explore AI/ML projects, Full-Stack architectures, and speaker masterclasses in Netflix-grade 3D depth.",
-    images: ["/assets/webp/prajwal_hero.webp"]
+    title: `${PROFILE.fullName} | ${PROFILE.title}`,
+    description: PROFILE.summary,
+    images: ["/opengraph-image"]
   },
   robots: {
     index: true,
@@ -70,40 +74,40 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Prajwalkumar Madiwal",
-  "alternateName": "Prajwal",
-  "jobTitle": "AI/ML & Full-Stack Engineer | Data & Business Analyst",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "ABB"
-  },
-  "alumniOf": [
+  name: PROFILE.fullName,
+  alternateName: "Prajwal",
+  jobTitle: PROFILE.title,
+  url: SITE_URL,
+  alumniOf: [
     {
       "@type": "EducationalOrganization",
-      "name": "Rajarajeswari College of Engineering"
+      name: "Rajarajeswari College of Engineering, Bengaluru"
     },
     {
       "@type": "EducationalOrganization",
-      "name": "Tungal PU College"
+      name: "Tungal PU Science College"
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "Sri Sathya Sai Loka Seva Vidya Kendra"
     }
   ],
-  "address": {
+  address: {
     "@type": "PostalAddress",
-    "addressLocality": "Bengaluru",
-    "addressRegion": "Karnataka",
-    "addressCountry": "India"
+    addressLocality: "Bengaluru",
+    addressCountry: "India"
   },
-  "email": "mailto:pkm.digi@gmail.com",
-  "sameAs": [
-    "https://www.linkedin.com/in/prajwalkumarm/",
-    "https://github.com/Prajwalkumar-1906",
-    "https://www.instagram.com/foreverprajwalkumar/",
-    "https://x.com/prajwalkumar_19"
+  email: `mailto:${PROFILE.email}`,
+  sameAs: [
+    PROFILE.linkedin,
+    PROFILE.github,
+    PROFILE.instagram,
+    PROFILE.twitter
   ]
 };
 
 export default function RootLayout({
-  children,
+  children
 }: {
   children: React.ReactNode;
 }) {
@@ -117,21 +121,12 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body className="bg-[#141414] text-white selection:bg-[#E50914] selection:text-white min-h-screen relative antialiased font-inter">
-        {/* Subtle Film Grain Noise Overlay */}
         <div className="film-grain" aria-hidden="true" />
-        
-        {/* Global Easter Egg & Konami code listener */}
         <EasterEggListener />
-
-        {/* Global Command Palette (Ctrl/Cmd+K) */}
         <CommandPalette />
-
-        {/* App Content */}
         <main className="relative z-10 min-h-screen flex flex-col">
           {children}
         </main>
-
-        {/* Floating AI Voice & Chat Assistant */}
         <ChatWidget />
       </body>
     </html>

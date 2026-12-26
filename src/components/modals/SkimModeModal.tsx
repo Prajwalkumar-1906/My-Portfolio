@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { X, Copy, Check, Download, Briefcase, GraduationCap, Award, Mail, Phone, ExternalLink, Printer } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import { X, Copy, Check, Download, Briefcase, GraduationCap, FileText, BookOpen } from "lucide-react";
+import { PROFILE, RESUME_FILE_NAME, RESUME_LAST_UPDATED, RESUME_PDF_PATH } from "@/data/profile";
+import { PUBLICATIONS } from "@/data/education";
 import { sound } from "@/lib/sound";
 import { downloadVCard } from "@/lib/vcard";
 
@@ -29,10 +30,7 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
     downloadVCard();
   };
 
-  const handlePrintPdf = () => {
-    sound.playSelect();
-    window.print();
-  };
+  const pub = PUBLICATIONS[0];
 
   return (
     <div
@@ -49,19 +47,22 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
         {/* Top Header */}
         <div className="flex items-start justify-between border-b border-white/10 pb-5">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-[#E50914] text-white text-[10px] font-bold uppercase tracking-wider">
                 Recruiter Skim Mode
               </span>
               <span className="text-xs text-zinc-400 font-mono">
-                60-Second Executive Summary
+                60-Second Summary • Updated {RESUME_LAST_UPDATED}
               </span>
             </div>
             <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mt-2">
-              Prajwalkumar Madiwal
+              {PROFILE.fullName}
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400">
-              Bengaluru, India &bull; pkm.digi@gmail.com &bull; Open to Work
+            <p className="text-xs sm:text-sm text-zinc-300 font-medium">
+              {PROFILE.title}
+            </p>
+            <p className="text-xs text-zinc-400 mt-0.5">
+              {PROFILE.location} &bull; {PROFILE.email} &bull; Graduating {PROFILE.graduatingYear}
             </p>
           </div>
 
@@ -76,20 +77,22 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
 
         {/* Action Fast Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-4 border-b border-white/10">
+          <a
+            href={RESUME_PDF_PATH}
+            download={RESUME_FILE_NAME}
+            onClick={() => sound.playSelect()}
+            className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-[#E50914] hover:bg-[#f40612] text-xs font-bold text-white transition-colors shadow-lg"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Resume (PDF)</span>
+          </a>
+
           <button
             onClick={copyPitch}
             className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-red-400" />}
             <span>{copied ? "Copied" : "Copy Pitch"}</span>
-          </button>
-
-          <button
-            onClick={handlePrintPdf}
-            className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
-          >
-            <Printer className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Export PDF</span>
           </button>
 
           <button
@@ -106,7 +109,7 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
               onShortlistPrefill?.();
               onClose();
             }}
-            className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-[#E50914] hover:bg-[#f40612] text-xs font-bold text-white transition-colors shadow-lg"
+            className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
           >
             <span>Contact Me</span>
           </button>
@@ -114,20 +117,20 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
 
         {/* Content Body */}
         <div className="py-5 space-y-6 text-sm">
-          {/* Elevator Pitch Box */}
+          {/* Summary */}
           <div className="p-4 rounded-xl bg-white/5 border border-white/10">
             <div className="text-xs uppercase font-bold text-red-500 mb-1 tracking-wider">
-              Elevator Pitch
+              Professional Summary
             </div>
             <p className="text-zinc-200 leading-relaxed text-xs sm:text-sm">
-              &ldquo;{PROFILE.elevatorPitch}&rdquo;
+              {PROFILE.summary}
             </p>
           </div>
 
           {/* Quick Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {PROFILE.stats.slice(0, 4).map((s, i) => (
-              <div key={i} className="p-3 rounded-xl bg-white/5 text-center">
+            {PROFILE.stats.slice(0, 4).map((s) => (
+              <div key={s.label} className="p-3 rounded-xl bg-white/5 text-center">
                 <div className="font-bebas text-2xl sm:text-3xl text-white tracking-wide">
                   {s.value}
                 </div>
@@ -138,7 +141,7 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
             ))}
           </div>
 
-          {/* Education & Roles */}
+          {/* Education & Experience */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-white/5 border border-white/10">
               <div className="flex items-center gap-2 text-xs font-bold text-zinc-300 uppercase mb-2">
@@ -146,46 +149,69 @@ export function SkimModeModal({ isOpen, onClose, onShortlistPrefill }: SkimModeM
                 <span>Education</span>
               </div>
               <div className="font-semibold text-white text-xs sm:text-sm">
-                B.E. Computer Science & Engineering
+                B.E. in Computer Science &amp; Engineering
               </div>
               <div className="text-xs text-zinc-400">
-                Rajarajeswari College of Engineering (RRCE), Bengaluru
+                Rajarajeswari College of Engineering, Bengaluru
               </div>
               <div className="text-xs text-red-400 font-mono mt-1">
-                2023 - 2027 &bull; CGPA 7.7 / 10
+                2023 – 2027 &bull; CGPA: 7.8
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-white/5 border border-white/10">
               <div className="flex items-center gap-2 text-xs font-bold text-zinc-300 uppercase mb-2">
                 <Briefcase className="w-4 h-4 text-red-500" />
-                <span>Current Role & Focus</span>
+                <span>Internship Experience</span>
               </div>
               <div className="font-semibold text-white text-xs sm:text-sm">
-                AI Intern @ ABB, Bengaluru
+                Project Intern @ ABB, Bengaluru
               </div>
               <div className="text-xs text-zinc-400">
-                Industrial ML pipelines, preprocessing & EDA
+                Predictive maintenance dashboard &amp; anomaly detection
               </div>
               <div className="text-xs text-emerald-400 font-mono mt-1">
-                Open to Full-Time Roles (2027)
+                Sep 2026 – Dec 2026
               </div>
             </div>
           </div>
 
-          {/* Core Technical Highlights */}
+          {/* Publication */}
+          {pub && (
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div className="flex items-center gap-2 text-xs font-bold text-zinc-300 uppercase mb-1.5">
+                <BookOpen className="w-4 h-4 text-red-500" />
+                <span>Published Paper ({pub.date})</span>
+              </div>
+              <div className="text-xs font-semibold text-white leading-snug">{pub.title}</div>
+              <div className="text-[11px] text-zinc-400 mt-1">
+                {pub.journal}, {pub.volumeIssuePages} &bull;{" "}
+                <a
+                  href={pub.doiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-400 hover:underline"
+                >
+                  DOI: {pub.doi}
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* Core Stack */}
           <div>
             <div className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">
-              Production Stack Mastery
+              Core Technical Stack
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[
-                "Python", "PyTorch", "XGBoost", "SHAP", "Fairlearn",
-                "Next.js", "TypeScript", "Node.js", "PostgreSQL",
-                "Redis", "Docker", "Power BI", "Excel BI", "Sales Navigator"
-              ].map((skill, idx) => (
+                "Python", "TypeScript", "JavaScript", "SQL", "PyTorch",
+                "Scikit-learn", "XGBoost", "SHAP", "Fairlearn",
+                "React.js", "Next.js", "FastAPI", "Node.js",
+                "PostgreSQL", "Docker", "AWS", "LangChain", "LangGraph", "RAG", "MCP"
+              ].map((skill) => (
                 <span
-                  key={idx}
+                  key={skill}
                   className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-zinc-200"
                 >
                   {skill}

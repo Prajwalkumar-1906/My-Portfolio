@@ -127,7 +127,7 @@ export function WelcomeSplash({ onComplete }: WelcomeSplashProps) {
                 </div>
 
                 <div className="mt-4 text-[11px] text-zinc-400 font-mono tracking-widest uppercase">
-                  Netflix-Grade Interactive Show &bull; Prajwal Madiwal
+                  Interactive Portfolio &bull; Prajwalkumar Madiwal
                 </div>
               </div>
 

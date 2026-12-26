@@ -337,7 +337,7 @@ export function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-[#0077b5] transition-colors"
-                        title="LinkedIn (8K+)"
+                        title="LinkedIn (10,000+)"
                       >
                         <BrandIcons.Linkedin className="w-3.5 h-3.5" />
                       </a>
@@ -379,31 +379,12 @@ export function Navbar() {
                       Who&apos;s Watching? Selector Screen
                     </Link>
                     <a
-                      href="/resumes/Prajwalkumar_Madiwal_AIML_FullStack_Resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-1.5 text-xs text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#E50914]" />
-                      AIML & Full-Stack Resume
-                    </a>
-                    <a
-                      href="/resumes/Prajwalkumar_Madiwal_Data_Analyst_Resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-1.5 text-xs text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#FF6A00]" />
-                      Data Scientist & Business Resume
-                    </a>
-                    <a
-                      href="/resumes/Prajwalkumar_Madiwal_Complete_Portfolio.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-1.5 text-xs text-[#E50914] font-semibold hover:bg-white/5 transition-colors"
+                      href="/resumes/Prajwalkumar_Madiwal_Resume.pdf"
+                      download="Prajwalkumar_Madiwal_Resume.pdf"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-[#E50914] font-semibold hover:bg-white/5 transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      Complete Dossier (Both Tracks)
+                      Download Resume (PDF &bull; Dec 2026)
                     </a>
                   </div>
                 </div>

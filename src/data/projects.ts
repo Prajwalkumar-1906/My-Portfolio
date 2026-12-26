@@ -4,14 +4,10 @@ export interface ProjectItem {
   subtitle: string;
   tagline: string;
   category: 'aiml' | 'fullstack' | 'analytics' | 'hackathon' | 'concept';
-  track: 'aiml' | 'data_ba' | 'both';
   featured: boolean;
-  inProgress?: boolean;
-  progressPercent?: number;
   githubUrl?: string;
-  // TODO: add live demo URL when deployed (strictly hidden if undefined)
   liveUrl?: string;
-  technologies: string[]; // Note: Empty for Vendor Growth Pipeline as required
+  technologies: string[];
   description: string;
   problem: string;
   approach: string;
@@ -19,206 +15,240 @@ export interface ProjectItem {
   whatILearned: string;
   keyFeatures: string[];
   metrics: string[];
-  architectureDiagram?: 'placewise' | 'chukta' | 'retention' | 'generic';
+  architectureDiagram?: 'placewise' | 'chukta' | 'preppilot' | 'retention' | 'generic';
 }
 
-export const PROJECTS: ProjectItem[] = [
+export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "placewise",
     title: "PlaceWise",
-    subtitle: "Explainable & Fair Campus Placement Predictor",
-    tagline: "Bridging predictive machine learning with ethical AI audits and SHAP-driven transparency.",
+    subtitle: "Explainable and Fair Campus Placement Predictor",
+    tagline:
+      "End-to-end ML system predicting placement outcomes and salary bands with SHAP explanations and Fairlearn auditing.",
     category: "aiml",
-    track: "aiml",
     featured: true,
     githubUrl: "https://github.com/Prajwalkumar-1906/PlaceWise",
-    // TODO: add live demo URL when deployed
-    technologies: ["Python", "XGBoost", "SHAP", "Fairlearn", "Optuna", "Streamlit", "scikit-learn", "pytest"],
-    description: "An explainable and fairness-audited machine learning pipeline that forecasts campus placement probabilities without demographic bias, providing students and counselors with transparent feature attributions and counterfactual guidance.",
-    problem: "Campus placement prediction systems frequently rely on opaque black-box models that perpetuate demographic bias (gender and institutional disparities) while providing students zero actionable feedback on how to improve.",
-    approach: "Built a leakage-free stratified ML pipeline using XGBoost & LightGBM on hybrid Kaggle + synthetic bias-injected datasets. Implemented Fairlearn sample reweighing and ExponentiatedGradient algorithms to guarantee equalized odds. Integrated SHAP for per-student local feature attribution and counterfactual 'what-if' scenarios. Enforced 80%+ CI unit test coverage.",
+    technologies: [
+      "Python",
+      "XGBoost",
+      "Scikit-learn",
+      "SHAP",
+      "Fairlearn",
+      "FastAPI",
+      "Streamlit",
+      "MLflow",
+      "Docker"
+    ],
+    description:
+      "Developed an end-to-end ML system predicting placement outcomes and salary bands, served through FastAPI REST APIs and a multi-page Streamlit app.",
+    problem:
+      "Campus placement prediction models can act as opaque black boxes and exhibit demographic disparities across college tiers.",
+    approach:
+      "Trained and tuned an XGBoost classifier on 5,000 synthetic student records, evaluating on a 750-record held-out test set with SHAP explanations. Audited and mitigated college-tier disparities using Fairlearn auditing and reweighing, served via FastAPI REST APIs and a multi-page Streamlit app tracked with MLflow and packaged in Docker.",
     results: [
-      "80%+ CI test suite coverage verified via automated GitHub Actions",
-      "Demographic parity & equalized odds achieved across gender and tier subgroups",
-      "Sub-second local SHAP attribution explanations generated for students"
+      "0.87 ROC-AUC on a 750-record held-out test set (trained on 5,000 synthetic student records)",
+      "Reduced college-tier demographic parity gap by 62% using Fairlearn auditing and reweighing",
+      "Test accuracy rose from 80.8% to 85.5% in the fairness benchmark on synthetic records"
     ],
-    whatILearned: "How to mathematically audit ML models for bias, navigate fairness-accuracy Pareto frontiers, generate local model interpretability explanations, and structure reproducible CI/CD machine learning pipelines.",
+    whatILearned:
+      "Fairness auditing and reweighing with Fairlearn, explaining XGBoost predictions using SHAP, experiment tracking with MLflow, and serving ML models via FastAPI and Streamlit in Docker.",
     keyFeatures: [
-      "Leakage-free stratified pipelines trained and validated on a hybrid Kaggle + synthetic dataset.",
-      "SHAP per-student local feature breakdowns and counterfactual what-if scenarios.",
-      "Fairlearn demographic audit across gender and institutional tiers.",
-      "Production-grade test suite with 80%+ coverage validated in automated CI workflows."
+      "End-to-end ML system predicting placement outcomes and salary bands.",
+      "FastAPI REST APIs and multi-page Streamlit interface.",
+      "XGBoost classifier trained on 5,000 synthetic student records with 0.87 ROC-AUC on a 750-record held-out test set.",
+      "SHAP explanations alongside Fairlearn auditing and reweighing."
     ],
-    metrics: ["80%+ CI Test Coverage", "Zero Demographic Disparity", "Sub-second SHAP Inference"],
+    metrics: [
+      "0.87 ROC-AUC (5,000 synthetic records / 750 held-out test)",
+      "62% lower parity gap (fairness benchmark)",
+      "80.8% → 85.5% test accuracy"
+    ],
     architectureDiagram: "placewise"
   },
   {
     id: "chukta",
     title: "Chukta",
-    subtitle: "Smart Group-Expense Settlement Platform",
-    tagline: "High-concurrency settlement engine with graph minimization, integer-paise math, and real-time websockets.",
+    subtitle: "Group Expense Splitting and UPI Settlement App",
+    tagline:
+      "Full-stack group expense app with JWT auth, real-time Socket.IO sync, UPI links, and a debt-simplification engine.",
     category: "fullstack",
-    track: "aiml",
     featured: true,
     githubUrl: "https://github.com/Prajwalkumar-1906/Chukta",
-    // TODO: add live demo URL when deployed
-    technologies: ["Next.js", "TypeScript", "Node.js", "Express", "PostgreSQL", "Redis", "Socket.IO", "Docker"],
-    description: "An enterprise-grade, offline-first group expense platform featuring algorithmic transaction minimization, integer-paise financial precision, real-time sync, and integrated AI assistant for conversational expense management.",
-    problem: "Group expense management suffers from high transaction counts (O(N²) bilateral debts), cumulative floating-point rounding inaccuracies, and concurrency conflicts during simultaneous settlements.",
-    approach: "Designed a dual-engine settlement algorithm combining greedy max-heap heuristics and an exact bitmask dynamic programming solver to minimize transaction graphs. All balances are strictly stored and computed in integer paise (1 INR = 100 paise) to eliminate floating-point drift. Real-time broadcast implemented via Socket.IO with Redis caching and k6 virtual user stress verification.",
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Socket.IO",
+      "Docker"
+    ],
+    description:
+      "Developed a full-stack app with JWT authentication, UPI deep links, QR codes and real-time group sync using Socket.IO.",
+    problem:
+      "Group expenses create unnecessary bilateral transfers and risk floating-point rounding drift during money calculations.",
+    approach:
+      "Engineered a debt-simplification engine using bitmask dynamic programming with a greedy heap fallback. Represented all monetary amounts as integer paise for consistent calculations and validated the settlement engine with unit and property-based tests.",
     results: [
-      "Reduced transaction graph edges to absolute minimum cash flows via Bitmask-DP",
-      "100% financial precision with zero floating-point arithmetic errors (integer paise)",
-      "Low-latency real-time state synchronization validated under concurrent k6 load"
+      "Reduced transfers by 74–93% in simulated groups of 4–16",
+      "Consistent money calculations using integer paise",
+      "Settlement engine validated with unit and property-based tests"
     ],
-    whatILearned: "NP-hard graph minimization through dynamic programming with bitmasks, financial data integrity patterns, property-based testing with fast-check, and WebSocket state reconciliation.",
+    whatILearned:
+      "Bitmask dynamic programming with greedy heap fallback, integer-paise financial math, property-based testing, JWT authentication, Prisma schemas, and real-time group sync with Socket.IO.",
     keyFeatures: [
-      "Dual settlement engine combining greedy max-heap and optimal bitmask-DP graph algorithms.",
-      "Zero floating-point inaccuracy: all monetary balances strictly represented as integer paise.",
-      "High-throughput Socket.IO real-time state synchronization stress-tested with k6.",
-      "UPI deep-link & dynamic QR code generation with idempotent double-spend prevention."
+      "JWT authentication, UPI deep links, and QR codes.",
+      "Real-time group sync using Socket.IO.",
+      "Debt-simplification engine (bitmask dynamic programming, greedy heap fallback) reducing transfers by 74–93% in simulated groups of 4–16.",
+      "Integer-paise arithmetic validated with unit and property-based tests."
     ],
-    metrics: ["Minimum Cash Flows via Bitmask-DP", "100% Integer Paise Precision", "k6 Stress Verified"],
+    metrics: [
+      "74–93% fewer transfers (simulated groups of 4–16)",
+      "Integer Paise Math",
+      "Unit & Property-Based Tests"
+    ],
     architectureDiagram: "chukta"
   },
   {
+    id: "preppilot",
+    title: "PrepPilot",
+    subtitle: "AI Interview Coach with Speech Feedback",
+    tagline:
+      "Mock interview platform with rubric-based LLM evaluation, faster-whisper speech analysis, and progress dashboards.",
+    category: "aiml",
+    featured: true,
+    // GitHub URL was not embedded as a hyperlink in the resume PDF; omit until provided.
+    technologies: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "faster-whisper",
+      "Gemini/OpenAI APIs",
+      "Docker"
+    ],
+    description:
+      "Developed a mock interview platform with rubric-based LLM evaluation across four dimensions, supporting text and voice answers with a 54-question bank.",
+    problem:
+      "Candidates preparing for interviews need structured evaluation of answer content alongside objective feedback on speaking delivery.",
+    approach:
+      "Built a React, TypeScript, FastAPI, PostgreSQL and SQLAlchemy platform supporting text and voice answers against a 54-question bank. Integrated a faster-whisper speech pipeline to transcribe responses and report speaking pace and filler-word usage, paired with rubric-based LLM evaluation across four dimensions using Gemini/OpenAI APIs.",
+    results: [
+      "Rubric-based LLM evaluation across four dimensions for text and voice answers",
+      "54-question bank with adaptive question difficulty",
+      "faster-whisper pipeline reporting speaking pace and filler-word usage"
+    ],
+    whatILearned:
+      "Building speech transcription pipelines with faster-whisper, structured rubric evaluation with Gemini/OpenAI APIs, SQLAlchemy data modeling, and adaptive progress analytics dashboards.",
+    keyFeatures: [
+      "Rubric-based LLM evaluation across four dimensions (text and voice answers).",
+      "54-question bank with adaptive question difficulty.",
+      "faster-whisper speech pipeline reporting speaking pace and filler-word usage.",
+      "Progress analytics dashboards to help users identify weak topics."
+    ],
+    metrics: [
+      "4 Evaluation Dimensions",
+      "54-Question Bank",
+      "faster-whisper Speech Feedback"
+    ],
+    architectureDiagram: "preppilot"
+  }
+];
+
+export const OTHER_PROJECTS: ProjectItem[] = [
+  {
     id: "customer-retention-engine",
     title: "Predictive Customer Retention Engine",
-    subtitle: "Galaxy Systems Churn Classification Pipeline",
-    tagline: "Data-driven B2B customer lifecycle optimization and churn probability scoring.",
+    subtitle: "Churn Classification Pipeline",
+    tagline: "Customer churn classification pipeline built with Python, Random Forest, and XGBoost.",
     category: "analytics",
-    track: "data_ba",
-    featured: true,
+    featured: false,
     githubUrl: "https://github.com/Prajwalkumar-1906/Predictive-Customer-Retention-Engine-for-Galaxy-Systems",
-    // TODO: add live demo URL when deployed
-    technologies: ["Python", "Random Forest", "XGBoost", "pandas", "NumPy", "scikit-learn"],
-    description: "An end-to-end classification pipeline built for Galaxy Systems to identify early warning signs of client churn by mining behavioral engagement patterns and transaction histories.",
-    problem: "B2B client attrition was discovered late in the billing cycle, preventing account managers from taking timely retention measures.",
-    approach: "Engineered recency, frequency, invoice lag, and cross-product engagement metrics from transactional ledgers. Evaluated Random Forest and XGBoost classifiers, tuning threshold cutoffs for high recall to minimize false negatives in high-value accounts.",
+    technologies: ["Python", "Random Forest", "XGBoost", "Pandas", "NumPy", "Scikit-learn"],
+    description: "A classification pipeline exploring behavioral and transaction features to surface churn risk.",
+    problem: "Identifying at-risk B2B accounts early from historical transaction patterns.",
+    approach: "Evaluated Random Forest and XGBoost classifiers using engineered recency and frequency features.",
     results: [
-      "Calibrated churn probability risk scores surfaced directly to sales teams",
-      "High-recall early identification of at-risk B2B accounts",
-      "Enabled timely proactive interventions for client account preservation"
+      "Calibrated churn probability risk scores for account review"
     ],
-    whatILearned: "Translating raw transactional logs into predictive RFM features, tuning decision thresholds for business impact over raw accuracy, and operationalizing ML scoring for commercial teams.",
+    whatILearned: "Translating transactional logs into classification features and tuning decision thresholds.",
     keyFeatures: [
-      "Extensive feature engineering across recency, frequency, and invoice lag.",
-      "Benchmarked and tuned Random Forest and XGBoost models balancing precision and recall.",
-      "Generated calibrated churn probability scores for targeted proactive campaigns."
+      "Recency, frequency, and lag feature engineering.",
+      "Comparison of Random Forest and XGBoost classifiers."
     ],
-    metrics: ["Calibrated Risk Scores", "High-Recall Churn Prediction", "Automated Lead Alerts"],
+    metrics: ["Churn Classification"],
     architectureDiagram: "retention"
   },
   {
     id: "vendor-growth-pipeline",
     title: "The Vendor Growth Pipeline",
-    subtitle: "Automated ETL & Performance Metric Suite",
-    tagline: "Eliminating manual reporting with automated ingestion, KPI scorecards, and vendor analytics.",
+    subtitle: "ETL & Performance Metric Suite",
+    tagline: "Automated ingestion and performance tracking across vendor data feeds.",
     category: "analytics",
-    track: "data_ba",
     featured: false,
     githubUrl: "https://github.com/Prajwalkumar-1906/The-Vendor-Growth-Pipeline",
-    // TODO: add live demo URL when deployed
-    // TODO: add stack - The resume has an unfilled placeholder for the tech stack. Do NOT show any tech stack.
-    technologies: [], 
-    description: "An automated data pipeline designed to ingest, clean, and analyze multi-channel vendor performance metrics, replacing legacy manual spreadsheets and surfacing top-tier sellers.",
-    problem: "Manual multi-vendor data compilation took hours each week, creating reporting bottlenecks and delaying commercial decisions.",
-    approach: "Constructed an automated ETL ingestion script that standardizes order volumes, return rates, and fulfillment timelines across multiple vendor data feeds into structured performance summaries.",
+    technologies: [],
+    description: "An ETL script designed to ingest, standardize, and summarize multi-channel vendor performance data.",
+    problem: "Manual spreadsheet compilation created reporting delays.",
+    approach: "Standardized order, return, and fulfillment feeds into structured summary tables.",
     results: [
-      "100% elimination of manual spreadsheet assembly",
-      "Daily executive scorecards highlighting top sellers and fulfillment bottlenecks",
-      "Streamlined visibility across 15+ onboarded commercial vendor partners"
+      "Streamlined vendor performance reporting"
     ],
-    whatILearned: "Data standardization across divergent schemas, automated ETL scheduling, and building executive-focused KPI dashboards.",
+    whatILearned: "Data standardization across divergent input schemas.",
     keyFeatures: [
-      "Automated ETL pipeline aggregating multi-vendor sales, return rates, and fulfillment timelines.",
-      "Replaced labor-intensive manual reporting with instant daily executive KPI scorecards.",
-      "Surfaced top-performing vendors and inventory velocity bottlenecks."
+      "Automated multi-vendor data ingestion and standardization.",
+      "Structured KPI summary outputs."
     ],
-    metrics: ["100% Automated Reporting", "Daily KPI Dashboards", "Multi-Vendor Ingestion"],
-    architectureDiagram: "generic"
-  },
-  {
-    id: "ai-interview-coach",
-    title: "AI Interview Coach",
-    subtitle: "Real-Time Multimodal Feedback System",
-    tagline: "Personalized mock interview coach analyzing audio, speech pace, and technical depth.",
-    category: "aiml",
-    track: "aiml",
-    featured: true,
-    inProgress: true,
-    progressPercent: 72,
-    // TODO: add live demo URL when deployed
-    technologies: ["Next.js", "Python", "FastAPI", "WebRTC", "Whisper", "LLM Evaluation"],
-    description: "An intelligent, real-time mock interview simulator engineered to evaluate candidate answers, vocal delivery, keyword coverage, and algorithmic reasoning in live session simulations.",
-    problem: "Engineering students lack real-time objective feedback on communication pacing, technical structure (STAR method), and conceptual clarity prior to placement interviews.",
-    approach: "Developing a multimodal pipeline integrating low-latency WebRTC audio streaming, Whisper transcription, and structured LLM evaluation rubrics.",
-    results: [
-      "Currently in active sprint (72% milestone reached)",
-      "Integrated sub-second audio transcription pipeline",
-      "Curriculum alignment for placement-season engineering cohorts"
-    ],
-    whatILearned: "Streaming audio latency optimization, structured LLM prompt evaluation pipelines, and building feedback interfaces that guide student self-improvement.",
-    keyFeatures: [
-      "Real-time audio transcription and low-latency speech analysis.",
-      "Coherence, depth, and structured STAR-method evaluation against standard technical rubrics.",
-      "Instant visual playback and personalized suggestions for interview perception enhancement."
-    ],
-    metrics: ["Currently in Active Development", "72% Milestone Complete", "Public Release Coming Soon"],
+    metrics: ["Automated ETL"],
     architectureDiagram: "generic"
   },
   {
     id: "community-hero",
     title: "Community Hero Platform",
-    subtitle: "Coding Ninjas Vibe2ship Hackathon (Top 5 / 30+ Teams)",
-    tagline: "Rapidly prototyped civic collaboration and emergency neighborhood support portal.",
+    subtitle: "Hackathon Prototype",
+    tagline: "Civic collaboration and neighborhood assistance prototype built during a hackathon.",
     category: "hackathon",
-    track: "both",
     featured: false,
     githubUrl: "https://github.com/Prajwalkumar-1906",
-    // TODO: add live demo URL when deployed
-    technologies: ["React", "Node.js", "Express", "MongoDB", "Geolocation APIs"],
-    description: "Prototyped and delivered under intense 24-36 hour hackathon constraints at Coding Ninjas 'Vibe2ship'. Built a decentralized civic rescue and volunteer mobilization portal, securing a Top 5 placement among 30+ participating engineering teams.",
-    problem: "During local crises, distressed individuals struggle to rapidly reach verified proximate volunteers without centralized coordination overhead.",
-    approach: "Built a reactive proximity dispatch portal matching help requests with nearby verified volunteers using geospatial indexes in MongoDB and low-latency WebSockets.",
+    technologies: ["React", "Node.js", "Express", "MongoDB"],
+    description: "A rapid hackathon prototype connecting help requests with nearby volunteers.",
+    problem: "Coordinating local assistance requests efficiently during urgent situations.",
+    approach: "Built a proximity-based request dispatch web prototype using React, Node.js, Express, and MongoDB.",
     results: [
-      "Top 5 Finalist standing among 30+ competing engineering teams",
-      "Delivered fully functional prototype in a continuous 36-hour sprint",
-      "Pitched live and validated by senior engineering hackathon jury"
+      "Delivered functional prototype under hackathon time constraints"
     ],
-    whatILearned: "High-velocity team engineering under strict time limits, rapid API integration, and distilling a product idea to its core value proposition.",
+    whatILearned: "Rapid prototyping, API integration, and scoping under strict time limits.",
     keyFeatures: [
-      "Rapid volunteer dispatch based on live proximity geolocation coordinates.",
-      "Distress broadcasting channels with verified task acknowledgment.",
-      "Gamified community trust score for neighborhood volunteers."
+      "Volunteer matching interface.",
+      "Real-time request acknowledgment workflow."
     ],
-    metrics: ["Top 5 of 30+ Teams", "Built in 36 Hours", "Coding Ninjas Hackathon"],
+    metrics: ["Hackathon Prototype"],
     architectureDiagram: "generic"
   },
   {
     id: "sms-payment-system",
     title: "SMS-Based Offline Payment Protocol",
-    subtitle: "TechPitch at RRCE Runner-Up",
-    tagline: "Enabling secure peer-to-peer monetary transfers across low-connectivity regions without mobile data.",
+    subtitle: "Technical Concept Proposal",
+    tagline: "Concept exploring peer-to-peer transfers in low-connectivity environments.",
     category: "concept",
-    track: "both",
     featured: false,
-    // TODO: add live demo URL when deployed
-    technologies: ["Cryptography", "SMS Gateways", "Idempotent Transaction Protocol"],
-    description: "Award-winning technical concept and architectural proposal presented at RRCE TechPitch, demonstrating zero-data cryptographic SMS tokens for financial inclusion in remote regions.",
-    problem: "Rural communities with zero mobile internet connectivity cannot utilize UPI or smartphone payment gateways.",
-    approach: "Formulated an offline cryptographic tokenization protocol using public-key cryptography and dual-party SMS OTP confirmation with cellular tower timestamps.",
+    technologies: [],
+    description: "An architectural concept exploring SMS tokenization for low-connectivity digital payments.",
+    problem: "Users without mobile internet cannot access standard app-based payment flows.",
+    approach: "Proposed a tokenized SMS confirmation flow focused on replay-resistant verification.",
     results: [
-      "Awarded Runner-Up at college-wide TechPitch engineering symposium",
-      "Validated theoretical security model against replay and man-in-the-middle attacks"
+      "Documented conceptual security and workflow architecture"
     ],
-    whatILearned: "Cryptographic protocol design for resource-constrained environments and designing for digital equity and financial inclusion.",
+    whatILearned: "Designing transaction protocols for connectivity-constrained environments.",
     keyFeatures: [
-      "Encrypted SMS tokenization with dual-key verification against tampering.",
-      "Optimized for 2G/basic feature phone ecosystems without mobile internet.",
-      "Secured runner-up honors at college-wide TechPitch engineering symposium."
+      "SMS-based verification concept.",
+      "Designed for low-connectivity environments."
     ],
-    metrics: ["Runner-Up TechPitch RRCE", "Zero-Internet Architecture", "Financial Inclusion"],
+    metrics: ["Concept Proposal"],
     architectureDiagram: "generic"
   }
 ];
+
+export const PROJECTS: ProjectItem[] = [...FEATURED_PROJECTS, ...OTHER_PROJECTS];

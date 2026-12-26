@@ -13,17 +13,19 @@ import {
   Volume2,
   Sparkles,
   X,
-  Mail,
   Copy,
   Check,
-  Calendar,
-  ExternalLink,
-  HelpCircle
+  BookOpen
 } from "lucide-react";
 import { BrandIcons } from "@/components/ui/BrandIcons";
 import { sound } from "@/lib/sound";
 import { downloadVCard } from "@/lib/vcard";
-import { PROFILE } from "@/data/profile";
+import {
+  PROFILE,
+  PUBLICATION_DOI_URL,
+  RESUME_LAST_UPDATED,
+  RESUME_PDF_PATH
+} from "@/data/profile";
 
 interface CommandItem {
   id: string;
@@ -31,7 +33,6 @@ interface CommandItem {
   category: "Navigation" | "Actions" | "Socials" | "Settings" | "AI";
   icon: React.ComponentType<{ className?: string }>;
   action: () => void;
-  shortcut?: string;
 }
 
 export function CommandPalette() {
@@ -63,7 +64,6 @@ export function CommandPalette() {
   };
 
   const commands: CommandItem[] = [
-    // Navigation
     {
       id: "who",
       title: "Who's Watching? (Profile Switcher)",
@@ -75,28 +75,18 @@ export function CommandPalette() {
       }
     },
     {
-      id: "recruiter-aiml",
-      title: "Recruiter: Season 1 (AI/ML & Full-Stack)",
+      id: "recruiter",
+      title: "Recruiter Hub: Experience, Projects, Publication & Resume",
       category: "Navigation",
       icon: Briefcase,
       action: () => {
-        router.push("/recruiter?season=aiml");
-        setIsOpen(false);
-      }
-    },
-    {
-      id: "recruiter-databa",
-      title: "Recruiter: Season 2 (Data Analyst & BizDev)",
-      category: "Navigation",
-      icon: Briefcase,
-      action: () => {
-        router.push("/recruiter?season=data_ba");
+        router.push("/recruiter");
         setIsOpen(false);
       }
     },
     {
       id: "browse",
-      title: "Browse Show: Cinematic Trailer & Journey",
+      title: "Browse Show: Journey & Projects",
       category: "Navigation",
       icon: Film,
       action: () => {
@@ -106,7 +96,7 @@ export function CommandPalette() {
     },
     {
       id: "sessions",
-      title: "Book a Session: Keynotes, Workshops & Quotes",
+      title: "Book a Session: Public Speaking & Workshops",
       category: "Navigation",
       icon: Mic,
       action: () => {
@@ -116,7 +106,7 @@ export function CommandPalette() {
     },
     {
       id: "network",
-      title: "Networker: Direct Hub, Guestbook & Wall of Wishes",
+      title: "Networker: Socials & Community Wall",
       category: "Navigation",
       icon: Users,
       action: () => {
@@ -124,8 +114,6 @@ export function CommandPalette() {
         setIsOpen(false);
       }
     },
-
-    // Quick Actions
     {
       id: "copy-email",
       title: "Copy Prajwal's Email (pkm.digi@gmail.com)",
@@ -139,7 +127,7 @@ export function CommandPalette() {
     },
     {
       id: "save-vcard",
-      title: "Save Contact Card (.vcf with all socials)",
+      title: "Save Contact Card (.vcf)",
       category: "Actions",
       icon: Download,
       action: () => {
@@ -149,50 +137,28 @@ export function CommandPalette() {
       }
     },
     {
-      id: "download-aiml",
-      title: "Download AIML & Full-Stack Resume (PDF)",
+      id: "download-resume",
+      title: `Download Resume PDF (Updated ${RESUME_LAST_UPDATED})`,
       category: "Actions",
       icon: Download,
       action: () => {
-        window.open("/resumes/Prajwalkumar_Madiwal_AIML_FullStack_Resume.pdf", "_blank");
+        window.open(RESUME_PDF_PATH, "_blank");
         setIsOpen(false);
       }
     },
     {
-      id: "download-data",
-      title: "Download Data Scientist & Business Resume (PDF)",
+      id: "open-publication",
+      title: "Open Published Research Paper (DOI)",
       category: "Actions",
-      icon: Download,
+      icon: BookOpen,
       action: () => {
-        window.open("/resumes/Prajwalkumar_Madiwal_Data_Analyst_Resume.pdf", "_blank");
+        window.open(PUBLICATION_DOI_URL, "_blank");
         setIsOpen(false);
       }
     },
-    {
-      id: "download-complete",
-      title: "Download Complete Portfolio Dossier (Both Resumes PDF)",
-      category: "Actions",
-      icon: Download,
-      action: () => {
-        window.open("/resumes/Prajwalkumar_Madiwal_Complete_Portfolio.pdf", "_blank");
-        setIsOpen(false);
-      }
-    },
-    {
-      id: "download-kit",
-      title: "Download Official Speaker Kit (PDF)",
-      category: "Actions",
-      icon: Download,
-      action: () => {
-        window.open("/resumes/Prajwalkumar_Madiwal_Speaker_Kit.pdf", "_blank");
-        setIsOpen(false);
-      }
-    },
-
-    // Socials
     {
       id: "social-linkedin",
-      title: "Open LinkedIn (8K+ Followers & Tech Essays)",
+      title: "Open LinkedIn (10,000+ Followers)",
       category: "Socials",
       icon: BrandIcons.Linkedin,
       action: () => {
@@ -202,7 +168,7 @@ export function CommandPalette() {
     },
     {
       id: "social-github",
-      title: "Open GitHub (PlaceWise, Chukta, Retention)",
+      title: "Open GitHub (PlaceWise, Chukta)",
       category: "Socials",
       icon: BrandIcons.Github,
       action: () => {
@@ -230,11 +196,9 @@ export function CommandPalette() {
         setIsOpen(false);
       }
     },
-
-    // AI & Settings
     {
       id: "ask-ai",
-      title: "Ask Srushti (AI Copilot & Multilingual Voice)",
+      title: "Ask Srushti (AI Copilot)",
       category: "AI",
       icon: Sparkles,
       action: () => {
@@ -256,7 +220,7 @@ export function CommandPalette() {
     },
     {
       id: "toggle-cinema",
-      title: "Toggle Cinema Mode (Max Width & Minimal Chrome)",
+      title: "Toggle Cinema Mode",
       category: "Settings",
       icon: Film,
       action: () => {
@@ -266,9 +230,10 @@ export function CommandPalette() {
     }
   ];
 
-  const filtered = commands.filter((cmd) =>
-    cmd.title.toLowerCase().includes(query.toLowerCase()) ||
-    cmd.category.toLowerCase().includes(query.toLowerCase())
+  const filtered = commands.filter(
+    (cmd) =>
+      cmd.title.toLowerCase().includes(query.toLowerCase()) ||
+      cmd.category.toLowerCase().includes(query.toLowerCase())
   );
 
   if (!isOpen) return null;
@@ -285,13 +250,12 @@ export function CommandPalette() {
         className="w-full max-w-xl bg-[#181818] border border-white/15 rounded-2xl shadow-2xl overflow-hidden text-white"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input Bar */}
         <div className="flex items-center px-4 border-b border-white/10 py-3.5 bg-[#141414]">
           <Search className="w-5 h-5 text-[#E50914] mr-3 flex-shrink-0" />
           <input
             autoFocus
             type="text"
-            placeholder="Type a command or search... (e.g. 'linkedin', 'resume', 'quote')"
+            placeholder="Type a command or search... (e.g. 'resume', 'paper', 'linkedin')"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full bg-transparent text-white placeholder-zinc-500 focus:outline-none text-sm"
@@ -305,7 +269,6 @@ export function CommandPalette() {
           </button>
         </div>
 
-        {/* Toast confirmation */}
         {toastMessage && (
           <div className="bg-emerald-600 text-white text-xs font-semibold py-2 px-4 flex items-center gap-2">
             <Check className="w-4 h-4" />
@@ -313,7 +276,6 @@ export function CommandPalette() {
           </div>
         )}
 
-        {/* Results List */}
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-zinc-500 text-xs">
@@ -350,7 +312,6 @@ export function CommandPalette() {
           )}
         </div>
 
-        {/* Footer shortcuts helper */}
         <div className="px-4 py-2.5 bg-[#121212] border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
           <span>Navigate with mouse or keyboard</span>
           <span>ESC to close</span>

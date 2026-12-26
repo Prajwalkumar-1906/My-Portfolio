@@ -5,13 +5,16 @@ import { Download, Copy, Check, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { sound } from "@/lib/sound";
 import { SERVICES } from "@/data/services";
+import { RESUME_FILE_NAME, RESUME_PDF_PATH } from "@/data/profile";
 
 export function MediaKitSection() {
   const [copiedBio, setCopiedBio] = useState<string | null>(null);
 
-  const shortBio = "Prajwalkumar Madiwal is a final-year Computer Science engineer at Rajarajeswari College of Engineering (RRCE), Bengaluru, and AI Intern at ABB. An engaging keynote speaker and technical workshop mentor with an 8K+ LinkedIn following, Prajwal delivers high-impact masterclasses on Generative AI architectures, algorithmic interview perception, and student product entrepreneurship.";
+  const shortBio =
+    "Prajwalkumar Madiwal is a final-year Computer Science Engineering student (2027) at Rajarajeswari College of Engineering, Bengaluru, with a Project Intern stint at ABB (Sep–Dec 2026). A technical content creator on LinkedIn (10,000+ followers), freelancer, speaker, and mentor, he speaks on software engineering, AI/ML, Generative AI, and building student tech communities.";
 
-  const longBio = "Prajwalkumar Madiwal is a multi-disciplinary AI/ML and full-stack software engineer, data analyst, and keynote speaker based in Bengaluru, India. Currently completing his B.E. in Computer Science & Engineering at Rajarajeswari College of Engineering (2027) while serving as an AI Intern at ABB, Prajwal combines deep algorithmic mastery with magnetic stage presence. He has architected fairness-audited machine learning platforms (PlaceWise) and distributed graph settlement engines (Chukta), trained over 100 students in hands-on Generative AI workshops, and steered inter-college entrepreneurship summits with 300+ attendees. On stage, he translates complex technology into actionable frameworks, empowering students, developers, and corporate teams across India.";
+  const longBio =
+    "Prajwalkumar Madiwal is a final-year Computer Science Engineering student (2027) at Rajarajeswari College of Engineering, Bengaluru (CGPA: 7.8) and former Project Intern at ABB (Sep 2026 – Dec 2026). He has built end-to-end applications using Python, TypeScript, React, FastAPI and PostgreSQL — including PlaceWise, Chukta, and PrepPilot — and co-authored a published research paper on explainable decision support (Dec 2026). Alongside engineering, he serves as Student Community Manager at Dream Den Club (CSE), RRCE (2 club events with 300+ participants) and Chief Advisor at Coding Club, RRCE. He is a member of One World One Family Mission (non-profit) and GDG Bengaluru, a volunteer at AIXchange Meetup Community, and shares technical content on LinkedIn with 10,000+ followers.";
 
   const handleCopy = (text: string, label: string) => {
     sound.playSelect();
@@ -21,10 +24,30 @@ export function MediaKitSection() {
   };
 
   const talkFormats = [
-    { format: "Keynote Talk", duration: "30 - 45 Mins", description: "High-energy stage address inspiring students and tech professionals on AI frontiers and product mindset." },
-    { format: "Technical Workshop", duration: "2 - 3 Hours", description: "Hands-on coding lab covering Generative AI APIs, prompt engineering, or modern full-stack workflows." },
-    { format: "Panel / Fireside", duration: "45 - 60 Mins", description: "Insightful discussion on career transitions, tech community building, and hackathon strategies." },
-    { format: "Mock Interview Clinic", duration: "1.5 - 2 Hours", description: "Live interactive breakdown of placement interview techniques, behavioral perception, and technical problem solving." }
+    {
+      format: "Keynote Talk",
+      duration: "30 - 45 Mins",
+      description:
+        "Stage session sharing practical perspectives on AI/ML, software engineering, and community leadership."
+    },
+    {
+      format: "Technical Workshop",
+      duration: "2 - 3 Hours",
+      description:
+        "Hands-on lab covering LLM APIs, RAG, or full-stack workflows using Python, TypeScript, React, and FastAPI."
+    },
+    {
+      format: "Panel / Fireside",
+      duration: "45 - 60 Mins",
+      description:
+        "Discussion on building real projects, hackathons, research publishing, and campus communities."
+    },
+    {
+      format: "Mock Interview Clinic",
+      duration: "1.5 - 2 Hours",
+      description:
+        "Interactive practice covering project walkthroughs, communication clarity, and feedback."
+    }
   ];
 
   return (
@@ -32,35 +55,33 @@ export function MediaKitSection() {
       <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span className="text-xs font-mono font-bold text-[#FF6A00] uppercase tracking-widest">
-            Press & Event Organizers
+            Event Organizers
           </span>
           <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mt-1">
-            OFFICIAL SPEAKER KIT & MEDIA ASSETS
+            SPEAKER BIOS &amp; MEDIA ASSETS
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400">
-            Event organizers and conclave committees can copy bios, download high-res portraits, and grab the printable speaker kit.
+            Copy verified speaker bios, download portraits, or grab the latest Dec 2026 resume.
           </p>
         </div>
 
         <a
-          href="/resumes/Prajwalkumar_Madiwal_Speaker_Kit.pdf"
-          download="Prajwalkumar_Madiwal_Speaker_Kit.pdf"
+          href={RESUME_PDF_PATH}
+          download={RESUME_FILE_NAME}
           onClick={() => sound.playSelect()}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#FF6A00] hover:bg-[#e05e00] text-black font-bebas text-lg tracking-wider uppercase transition-colors shadow-lg"
         >
           <Download className="w-4 h-4" />
-          <span>Download Printable Speaker Kit (PDF)</span>
+          <span>Download Resume (PDF)</span>
         </a>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Official Bios */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Short Bio */}
           <div className="p-6 rounded-2xl bg-[#181818] border border-white/10">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-mono font-bold text-[#FF6A00] uppercase tracking-wider">
-                Short Bio (70 words &bull; Conclave Brochures)
+                Short Bio
               </span>
               <button
                 onClick={() => handleCopy(shortBio, "short")}
@@ -70,16 +91,13 @@ export function MediaKitSection() {
                 <span>{copiedBio === "short" ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              {shortBio}
-            </p>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{shortBio}</p>
           </div>
 
-          {/* Long Bio */}
           <div className="p-6 rounded-2xl bg-[#181818] border border-white/10">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-mono font-bold text-[#FF6A00] uppercase tracking-wider">
-                Full Bio (140 words &bull; Stage Introductions)
+                Full Bio
               </span>
               <button
                 onClick={() => handleCopy(longBio, "long")}
@@ -89,44 +107,37 @@ export function MediaKitSection() {
                 <span>{copiedBio === "long" ? "Copied" : "Copy"}</span>
               </button>
             </div>
-            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              {longBio}
-            </p>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{longBio}</p>
           </div>
 
-          {/* Talk Formats */}
           <div className="p-6 rounded-2xl bg-[#181818] border border-white/10">
             <h3 className="font-bebas text-2xl text-white tracking-wide mb-4">
               Available Talk Formats
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {talkFormats.map((tf, i) => (
-                <div key={i} className="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              {talkFormats.map((tf) => (
+                <div key={tf.format} className="p-3.5 rounded-xl bg-white/5 border border-white/5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-xs text-white">{tf.format}</span>
                     <span className="text-[10px] font-mono text-[#FF6A00]">{tf.duration}</span>
                   </div>
-                  <p className="text-[11px] text-zinc-400 mt-1 leading-snug">
-                    {tf.description}
-                  </p>
+                  <p className="text-[11px] text-zinc-400 mt-1 leading-snug">{tf.description}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Right Column: High-Res Headshots & Topics */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Headshots */}
           <div className="p-6 rounded-2xl bg-[#181818] border border-white/10">
             <h3 className="font-bebas text-2xl text-white tracking-wide mb-3">
-              Official Speaker Headshots
+              Speaker Headshots
             </h3>
             <div className="grid grid-cols-2 gap-3">
               <div className="relative h-44 rounded-xl overflow-hidden border border-white/10 group">
                 <Image
                   src="/assets/webp/prajwal_hero.webp"
-                  alt="Prajwalkumar Madiwal Keynote Headshot"
+                  alt="Prajwalkumar Madiwal Stage Headshot"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
                 />
@@ -161,13 +172,12 @@ export function MediaKitSection() {
             </div>
           </div>
 
-          {/* Core Masterclass Topics (Derived directly from services catalog) */}
           <div className="p-6 rounded-2xl bg-[#181818] border border-white/10">
             <h3 className="font-bebas text-2xl text-white tracking-wide mb-3">
               Catalog Topics
             </h3>
             <div className="space-y-2">
-              {SERVICES.slice(0, 5).map((serv) => (
+              {SERVICES.map((serv) => (
                 <div key={serv.id} className="flex items-start gap-2 text-xs text-zinc-300">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6A00] mt-0.5 flex-shrink-0" />
                   <div>

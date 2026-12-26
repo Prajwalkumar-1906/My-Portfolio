@@ -5,16 +5,17 @@ export function generateVCardString(): string {
     "BEGIN:VCARD",
     "VERSION:3.0",
     `FN:${PROFILE.fullName}`,
-    `N:Madiwal;Prajwalkumar;;;`,
+    "N:Madiwal;Prajwalkumar;;;",
     `TITLE:${PROFILE.title}`,
-    `ORG:ABB (AI Intern) / Rajarajeswari College of Engineering`,
+    "ORG:Rajarajeswari College of Engineering, Bengaluru",
     `EMAIL;TYPE=INTERNET,PREF:${PROFILE.email}`,
+    `URL;TYPE=Portfolio:${PROFILE.portfolioUrl}`,
     `URL;TYPE=LinkedIn:${PROFILE.linkedin}`,
     `URL;TYPE=GitHub:${PROFILE.github}`,
     `URL;TYPE=Instagram:${PROFILE.instagram}`,
     `URL;TYPE=Twitter/X:${PROFILE.twitter}`,
-    `ADR;TYPE=WORK,POSTAL,PARCEL:;;Bengaluru;Karnataka;;India`,
-    `NOTE:AI/ML & Full-Stack Engineer | Data & Business Analyst | Public Speaker | PlaceWise & Chukta Architect`,
+    "ADR;TYPE=WORK,POSTAL,PARCEL:;;Bengaluru;;Karnataka;;India",
+    "NOTE:Software Engineer | AI/ML Engineer | Final-year B.E. CSE (2027) | Project Intern, ABB (Sep–Dec 2026)",
     "END:VCARD"
   ].join("\r\n");
 }

@@ -398,7 +398,7 @@ export function ContactForm({
           className="flex items-center gap-1.5 hover:text-[#0A66C2] transition-colors"
         >
           <Linkedin className="w-4 h-4 text-[#0A66C2]" />
-          <span>Message on LinkedIn (8K+)</span>
+          <span>Message on LinkedIn (10,000+)</span>
         </a>
 
         <span className="text-[11px] text-zinc-500">

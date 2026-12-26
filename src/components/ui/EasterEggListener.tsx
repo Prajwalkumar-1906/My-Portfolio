@@ -156,7 +156,7 @@ export function EasterEggListener() {
             <div>
               <div className="text-xs font-bold text-white">Values-First Foundation</div>
               <div className="text-xs text-zinc-300 mt-0.5">
-                Schooling at Sathya Sai Grama instilled lifelong human values of discipline, selflessness, and integrity, which led to spearheading Rs. 50,000+ local education fundraisers.
+                Class 10 at Sri Sathya Sai Loka Seva Vidya Kendra, member of One World One Family Mission (non-profit) and GDG Bengaluru, and volunteer at AIXchange Meetup Community.
               </div>
             </div>
           </div>

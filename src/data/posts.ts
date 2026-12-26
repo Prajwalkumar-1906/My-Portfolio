@@ -12,32 +12,38 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: "post-1",
-    slug: "ai-fairness-in-hiring",
-    title: "Why Black-Box AI Fails in Hiring: Auditing Predictive Models with SHAP & Fairlearn",
-    date: "Oct 2026",
+    slug: "ai-fairness-in-placement-prediction",
+    title: "Auditing Placement Prediction Models with SHAP & Fairlearn",
+    date: "Dec 2026",
     readTime: "5 min read",
-    category: "AI & Ethics",
-    snippet: "Eliminating demographic disparity across gender and college tiers through sample reweighing and local SHAP explanations in PlaceWise.",
-    content: "Machine learning models trained on historical hiring logs inherit human biases. In this essay, we break down how PlaceWise achieved demographic parity and equalized odds using Fairlearn mitigation and SHAP local attribution, offering students counterfactual paths to improvement."
+    category: "AI & Fairness",
+    snippet:
+      "How PlaceWise used 5,000 synthetic student records, SHAP explanations, and Fairlearn reweighing to cut the college-tier demographic parity gap by 62%.",
+    content:
+      "In PlaceWise, an XGBoost classifier trained on 5,000 synthetic student records achieved 0.87 ROC-AUC on a 750-record held-out test set. Auditing with Fairlearn and applying reweighing reduced the college-tier demographic parity gap by 62%, while test accuracy moved from 80.8% to 85.5% in the fairness benchmark on synthetic records."
   },
   {
     id: "post-2",
-    slug: "from-hackathon-to-product",
-    title: "From Hackathon to Production: Turning a 36-Hour Prototype into a Scalable Platform",
-    date: "Sep 2026",
+    slug: "debt-simplification-chukta",
+    title: "Minimizing Group Expense Transfers with Bitmask DP & Integer Paise",
+    date: "Nov 2026",
     readTime: "6 min read",
-    category: "Product & Architecture",
-    snippet: "Lessons from placing Top 5 among 30+ teams at Coding Ninjas Vibe2ship: architectural trade-offs, state management, and post-hackathon refactoring.",
-    content: "Building under severe 36-hour constraints forces radical prioritization. Here is how our team structured Community Hero and how the lessons learned translate into high-reliability platforms like Chukta with strict integer paise math and socket resilience."
+    category: "Algorithms & Systems",
+    snippet:
+      "Inside Chukta's debt-simplification engine: bitmask dynamic programming with greedy heap fallback, reducing transfers by 74–93% in simulated groups of 4–16.",
+    content:
+      "Group expense apps need both fewer transfers and exact arithmetic. Chukta combines bitmask dynamic programming with a greedy heap fallback to reduce transfers by 74–93% in simulated groups of 4–16, stores every balance in integer paise, and validates the settlement engine with unit and property-based tests."
   },
   {
     id: "post-3",
-    slug: "public-speaking-tips-students",
-    title: "Mastering the Stage: Public Speaking and Perception Strategies for Engineering Students",
-    date: "Aug 2026",
+    slug: "speech-feedback-preppilot",
+    title: "Building Speech & Rubric Evaluation in PrepPilot with faster-whisper",
+    date: "Oct 2026",
     readTime: "4 min read",
-    category: "Public Speaking & Career",
-    snippet: "How engineering students can bridge technical depth with stage magnetism, articulate thinking under pressure, and leave lasting impressions.",
-    content: "Technical ability gets you in the room; communication determines the magnitude of your impact. Drawing from keynote experiences across colleges and leading GenAI workshops for 100+ students, here are tactical strategies for vocal pacing, audience connection, and structured STAR storytelling."
+    category: "Generative AI",
+    snippet:
+      "Pairing faster-whisper transcription with four-dimension rubric LLM evaluation across a 54-question interview bank.",
+    content:
+      "PrepPilot supports text and voice mock interviews using React, TypeScript, FastAPI, PostgreSQL and SQLAlchemy. A faster-whisper speech pipeline transcribes responses and reports speaking pace and filler-word usage, while Gemini/OpenAI APIs score answers across four rubric dimensions with adaptive difficulty."
   }
 ];

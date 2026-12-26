@@ -82,71 +82,62 @@ export default function NetworkPage() {
   const communityCards: RowCardItem[] = [
     {
       id: "net-dream-den",
-      title: "Dream Den Community & Enterprise Cell",
-      subtitle: "Marketing Head & Community Organizer",
-      category: "COLLEGE ENTERPRISE",
+      title: "Dream Den Club (CSE), RRCE",
+      subtitle: "Student Community Manager • May 2026 – Present",
+      category: "LEADERSHIP",
       image: "/assets/webp/RRCE.webp",
-      badge: "Active",
-      tags: ["GenAI Workshops", "B-Plan Summit", "Food-Delivery Pilot"],
+      badge: "300+ Participants",
+      tags: ["2 Club Events", "Logistics", "Engagement"],
       onSelect: () => {
         setSelectedModalItem({
           id: "net-dream-den",
-          title: "Dream Den Community & Enterprise Cell",
-          subtitle: "Marketing Head & Community Manager",
-          category: "COMMUNITY",
+          title: "Dream Den Club (CSE), RRCE",
+          subtitle: "Student Community Manager | May 2026 – Present",
+          category: "LEADERSHIP",
           image: "/assets/webp/RRCE.webp",
-          description: "Active community builder leading technical and business workshops, fostering inter-batch collaboration and enterprise ventures.",
-          keyFeatures: [
-            "Conducted GenAI hands-on workshop for 100+ students",
-            "Directed 12-member committee hosting 300+ summit participants",
-            "Onboarded 15 local food vendors for campus pilot"
-          ]
+          description:
+            "Spearheaded planning and end-to-end execution of 2 club events with 300+ participants, covering logistics, team responsibilities and engagement."
         });
       }
     },
     {
-      id: "net-owof",
-      title: "One World One Family (Sathya Sai Mission)",
-      subtitle: "Education & Child Welfare Drives",
-      category: "SOCIAL IMPACT",
+      id: "net-coding-club",
+      title: "Coding Club, RRCE",
+      subtitle: "Chief Advisor • Nov 2026 – Present",
+      category: "LEADERSHIP",
+      image: "/assets/webp/RRCE.webp",
+      badge: "Chief Advisor",
+      tags: ["Mentorship", "Technical Initiatives"],
+      onSelect: () => {
+        setSelectedModalItem({
+          id: "net-coding-club",
+          title: "Coding Club, RRCE",
+          subtitle: "Chief Advisor | Nov 2026 – Present",
+          category: "LEADERSHIP",
+          image: "/assets/webp/RRCE.webp",
+          description:
+            "Mentor core team members and advise on planning and execution of technical initiatives to build an active campus coding community."
+        });
+      }
+    },
+    {
+      id: "net-owof-gdg",
+      title: "One World One Family, GDG & AIXchange",
+      subtitle: "Member & Community Volunteer",
+      category: "COMMUNITY",
       image: "/assets/webp/Sathya_sai_grama.webp",
-      badge: "Rs. 50K Raised",
-      tags: ["Education Funds", "Volunteer Drives", "Nutrition"],
+      badge: "Bengaluru",
+      tags: ["One World One Family", "GDG Bengaluru", "AIXchange Meetup"],
       externalUrl: "https://www.sathyasaigrama.com/",
       onSelect: () => {
         setSelectedModalItem({
-          id: "net-owof",
-          title: "One World One Family & Annapurna Trust",
-          subtitle: "Volunteer Coordinator",
-          category: "VOLUNTEERING",
+          id: "net-owof-gdg",
+          title: "Community & Volunteering",
+          subtitle: "One World One Family Mission, GDG Bengaluru & AIXchange",
+          category: "COMMUNITY",
           image: "/assets/webp/Sathya_sai_grama.webp",
-          description: "Committed volunteer for child nutrition and education welfare. Directed regional fundraising efforts raising over Rs. 50,000.",
-          keyFeatures: [
-            "Organized student-led donation campaigns",
-            "Supported daily morning nutrition programs",
-            "Active mentor for younger students"
-          ]
-        });
-      }
-    },
-    {
-      id: "net-coding-ninjas",
-      title: "Coding Ninjas Hackathon Community",
-      subtitle: "Vibe2ship Hackathon Top 5 Finalist",
-      category: "HACKATHONS",
-      badge: "Top 5 / 30+ Teams",
-      tags: ["Hackathon Network", "Civic Tech", "36h Sprint"],
-      onSelect: () => {
-        setSelectedModalItem({
-          id: "net-coding-ninjas",
-          title: "Coding Ninjas 'Vibe2ship' Hackathon",
-          subtitle: "Top 5 Finalist (Community Hero)",
-          category: "HACKATHONS",
-          description: "Engineered rapid-response civic rescue platform in 36-hour sprint, collaborating with regional developer communities.",
-          keyFeatures: [
-            "Top 5 among 30+ regional engineering teams",
-            "Open to joining hackathon teams for AI/ML and Full-Stack challenges"
-          ]
+          description:
+            "Member of One World One Family Mission (non-profit) and GDG Bengaluru; volunteer at AIXchange Meetup Community; regular at tech conferences and workshops."
         });
       }
     }
@@ -180,7 +171,7 @@ export default function NetworkPage() {
         title="Let's Connect"
         subtitle="Mentoring, Open Source, Hackathon Teams & Community Leadership"
         description="Whether you're building an ambitious AI startup, seeking a hackathon collaborator, inviting me to speak, or simply want to chat about explainable AI and modern tech systems, I'd love to connect."
-        badges={["8K+ on LinkedIn", "Open Source", "Hackathon Collaborator", "Community Mentor"]}
+        badges={["10,000+ on LinkedIn", "GDG Bengaluru", "AIXchange Volunteer", "Community Mentor"]}
         playText="Say Hi Below"
         onPlayClick={() => {
           document.getElementById("say-hi-section")?.scrollIntoView({ behavior: "smooth" });
@@ -198,7 +189,7 @@ export default function NetworkPage() {
               className="flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0077b5] hover:bg-[#005f93] text-white font-bold text-sm shadow-xl transition-all"
             >
               <BrandIcons.Linkedin className="w-4 h-4" />
-              <span>Connect on LinkedIn (8K+)</span>
+              <span>Connect on LinkedIn (10,000+)</span>
             </a>
 
             <button
@@ -286,11 +277,11 @@ export default function NetworkPage() {
                 LinkedIn
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
-                8,000+ Followers &bull; Career insights, AI/ML architectures & updates.
+                10,000+ Followers &bull; Technical content marketing, freelancer, speaker and mentor.
               </p>
             </div>
             <div className="mt-4 text-xs font-semibold text-[#0077b5] flex items-center gap-1">
-              <span>Follow (8K+)</span>
+              <span>Follow (10,000+)</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </div>
           </a>
@@ -309,7 +300,7 @@ export default function NetworkPage() {
                 GitHub
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
-                PlaceWise, Chukta, Retention Engine & DSA repositories.
+                PlaceWise, Chukta, and additional software &amp; ML repositories.
               </p>
             </div>
             <div className="mt-4 text-xs font-semibold text-zinc-300 flex items-center gap-1">
@@ -401,8 +392,8 @@ export default function NetworkPage() {
 
       {/* Communities Row */}
       <NetflixRow
-        title="Communities I Support & Grow"
-        subtitle="Dream Den Club, One World One Family, Annapurna Trust & Coding Ninjas"
+        title="Leadership & Community"
+        subtitle="Dream Den Club (CSE), Coding Club RRCE, One World One Family Mission, GDG Bengaluru & AIXchange"
         items={communityCards}
         aspectRatio="backdrop"
       />

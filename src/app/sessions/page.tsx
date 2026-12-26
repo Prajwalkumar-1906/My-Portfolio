@@ -54,13 +54,13 @@ export default function SessionsPage() {
         extraActions={
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href="/resumes/Prajwalkumar_Madiwal_Speaker_Kit.pdf"
-              download="Prajwalkumar_Madiwal_Speaker_Kit.pdf"
+              href="/resumes/Prajwalkumar_Madiwal_Resume.pdf"
+              download="Prajwalkumar_Madiwal_Resume.pdf"
               onClick={() => sound.playSelect()}
               className="flex items-center gap-2 px-5 py-3 rounded-lg bg-[#FF6A00] hover:bg-[#e05e00] text-black font-bold text-sm shadow-xl transition-all"
             >
               <Download className="w-4 h-4" />
-              <span>Download Speaker Kit (PDF)</span>
+              <span>Download Resume (PDF)</span>
             </a>
 
             {/* Fast Socials for Event Organizers */}
@@ -69,7 +69,7 @@ export default function SessionsPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3 py-3 rounded-lg bg-white/10 hover:bg-[#0077b5]/30 hover:text-white text-zinc-300 text-xs font-semibold transition-colors"
-              title="LinkedIn (8K+ Followers)"
+              title="LinkedIn (10,000+ Followers)"
             >
               <BrandIcons.Linkedin className="w-4 h-4 text-[#0077b5]" />
               <span>LinkedIn</span>

@@ -16,15 +16,15 @@ interface FitResult {
 const SAMPLE_JDS = [
   {
     label: "AI/ML Engineer",
-    text: "Seeking an AI/ML Engineer with strong proficiency in Python, PyTorch, Scikit-learn, XGBoost, and model evaluation. Experience in Explainable AI (SHAP/LIME), bias mitigation, REST APIs (FastAPI/Flask), Docker containerization, and data preprocessing is preferred."
+    text: "Seeking an AI/ML Engineer with strong proficiency in Python, PyTorch, Scikit-learn, XGBoost, and model evaluation. Experience in Explainable AI (SHAP), fairness auditing (Fairlearn), FastAPI REST APIs, MLflow, Docker, and anomaly detection is preferred."
   },
   {
-    label: "Full-Stack Developer",
-    text: "Looking for a Full-Stack Engineer proficient in Next.js, React, TypeScript, and Node.js. Must have experience building responsive web interfaces, designing relational schemas (PostgreSQL), state management, and algorithm optimization for performance."
+    label: "Software Engineer (Full-Stack)",
+    text: "Looking for a Software Engineer proficient in TypeScript, React, Next.js, Node.js, Express, FastAPI, and PostgreSQL. Must have experience building REST APIs, authentication, real-time apps (Socket.IO), Docker, and unit/property-based testing."
   },
   {
-    label: "Data / Business Analyst",
-    text: "Hiring a Data & Business Analyst with expertise in Python, SQL, Excel (Pivot tables, VLOOKUP, modelling), and Power BI dashboarding. Responsibilities include exploratory data analysis, KPI reporting, customer segmentation, and market research."
+    label: "Generative AI Engineer",
+    text: "Hiring an engineer experienced with LLM API integration (Gemini/OpenAI APIs), prompt engineering, RAG, ChromaDB, Pinecone, LangChain, LangGraph, MCP, Python, and speech pipelines like faster-whisper."
   }
 ];
 

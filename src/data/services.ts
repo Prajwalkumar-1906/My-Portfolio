@@ -1,7 +1,7 @@
 export interface ServiceItem {
   id: string;
   title: string;
-  category: 'Speaking' | 'Coaching' | 'Marketing' | 'Technical' | 'Content';
+  category: 'Speaking' | 'Coaching' | 'Technical' | 'Content';
   shortDesc: string;
   targetAudience: string;
   format: string;
@@ -15,14 +15,15 @@ export const SERVICES: ServiceItem[] = [
     id: "public-speaking",
     title: "Public Speaking & Keynotes",
     category: "Speaking",
-    shortDesc: "Captivating, high-energy keynotes on artificial intelligence, tech entrepreneurship, and youth leadership.",
-    targetAudience: "Colleges, Universities, Tech Parks, Corporate Conclaves, Open-Air Events",
+    shortDesc:
+      "Engaging talks on software engineering, AI/ML, Generative AI, and building student tech communities.",
+    targetAudience: "Colleges, Universities, Tech Communities, Conferences, Meetups",
     format: "Keynote / Stage Presentation (In-person or Virtual)",
-    duration: "45 to 90 minutes",
+    duration: "30 to 60 minutes",
     outcomes: [
-      "Inspire students and young professionals to tackle complex engineering and business challenges.",
-      "Clear, jargon-free breakdown of future AI paradigms and ethical implications.",
-      "Engaging audience Q&A with real-world case studies from ABB and national hackathons."
+      "Practical perspectives on full-stack, ML, and Generative AI workflows.",
+      "Accessible explanations of explainable AI (SHAP) and fair ML.",
+      "Interactive Q&A drawn from project and internship experience."
     ],
     popular: true
   },
@@ -30,184 +31,116 @@ export const SERVICES: ServiceItem[] = [
     id: "training-workshops",
     title: "Training & Technical Workshops",
     category: "Technical",
-    shortDesc: "Hands-on, immersive workshops transforming theoretical concepts into working code and real-world pipelines.",
-    targetAudience: "Engineering Students, Developer Communities, Corporate Teams",
+    shortDesc:
+      "Hands-on workshops walking learners from concept to working Python, web, or Generative AI applications.",
+    targetAudience: "Engineering Students, Developer Communities",
     format: "Interactive Hands-on Lab / Workshop",
-    duration: "Half-day (3-4 hrs) or Full-day (6-8 hrs)",
+    duration: "2 to 4 hours",
     outcomes: [
-      "Guided implementation of working machine learning or full-stack architectures.",
-      "Production practices: version control, test-driven development, and deployment.",
-      "Resource kits, code repositories, and post-workshop follow-up exercises."
+      "Guided implementation of LLM APIs, RAG, or full-stack features.",
+      "Clean project workflows using Git, REST APIs, and Docker.",
+      "Takeaway starter repositories and practice exercises."
     ],
     popular: true
   },
   {
     id: "ai-software-technology",
-    title: "AI & Software Technology Sessions",
+    title: "AI & Software Engineering Sessions",
     category: "Technical",
-    shortDesc: "Deep-dive architecture walkthroughs covering Generative AI, Explainable ML (SHAP), and high-throughput systems.",
-    targetAudience: "Tech Teams, CSE Faculties, Hackathon Participants",
-    format: "Technical Masterclass & Live Code Demo",
-    duration: "90 to 120 minutes",
+    shortDesc:
+      "Deep-dive walkthroughs covering explainable ML (SHAP, Fairlearn), speech pipelines, and full-stack architecture.",
+    targetAudience: "CS Students, Developer Meetups, Hackathon Participants",
+    format: "Technical Session & Live Demo",
+    duration: "60 to 90 minutes",
     outcomes: [
-      "Understand bias mitigation, SHAP interpretability, and ethical ML compliance.",
-      "Deep-dive into microservices, WebSocket concurrency, and database optimizations.",
-      "Architectural blueprints for scalable enterprise applications."
+      "How to evaluate ML models and audit fairness with Fairlearn.",
+      "End-to-end integration across React, FastAPI, PostgreSQL, and Docker.",
+      "Lessons from building PlaceWise, Chukta, and PrepPilot."
     ],
     popular: true
   },
   {
     id: "resume-review",
-    title: "Resume Review & ATS Optimization",
+    title: "Resume Review & Mentoring",
     category: "Coaching",
-    shortDesc: "Tactical, line-by-line critique to transform academic resumes into recruiter-magnetic dossiers.",
-    targetAudience: "Final-year Students, Early Career Tech Job Seekers",
-    format: "1-on-1 Video Session + Detailed Written Feedback",
+    shortDesc:
+      "Practical feedback for students structuring software and AI/ML project bullets and portfolios.",
+    targetAudience: "Students & Early Career Engineers",
+    format: "1-on-1 Session + Written Feedback",
     duration: "45 minutes",
     outcomes: [
-      "ATS formatting and keyword matching for AI, Full-Stack, and Data Analytics roles.",
-      "Action-verb restructuring and quantifiable metric positioning.",
-      "Portfolio project reframing to stand out in high-volume screening."
+      "Clear, factual project descriptions and measurable impact phrasing.",
+      "ATS-friendly formatting and technical skill grouping.",
+      "Actionable next steps for GitHub and LinkedIn presentation."
     ]
   },
   {
-    id: "interview-perception",
-    title: "Interview Perception & Mock Interviews",
+    id: "mock-interviews",
+    title: "Mock Interviews & Feedback",
     category: "Coaching",
-    shortDesc: "Comprehensive behavioral and technical mock interviews focusing on candidate posture, articulation, and problem-solving.",
-    targetAudience: "Graduating Engineers, Aspirants targeting top tier product & service companies",
-    format: "Simulated Technical / HR Interview + Video Critique",
+    shortDesc:
+      "Structured practice interviews focusing on problem-solving clarity, project walkthroughs, and communication.",
+    targetAudience: "Engineering Students Preparing for Internships & Placements",
+    format: "Mock Interview + Debrief",
     duration: "60 minutes",
     outcomes: [
-      "Master the STAR method for behavioral and scenario-based inquiries.",
-      "Real-time feedback on pacing, confidence, and answering structure.",
-      "Techniques to unpack system design and algorithmic reasoning live under pressure."
+      "Structured walkthroughs of projects and core CS fundamentals.",
+      "Direct feedback on pacing, filler words, and explanation clarity.",
+      "Targeted practice areas for follow-up preparation."
     ]
   },
   {
-    id: "career-development",
-    title: "Career Development Coaching",
-    category: "Coaching",
-    shortDesc: "Strategic career roadmapping across engineering, data analytics, and product management.",
-    targetAudience: "Students navigating transitions into IT and Data domains",
-    format: "Personalized Strategy Session",
-    duration: "60 minutes",
-    outcomes: [
-      "Personalized 3-6-12 month technical and networking milestones.",
-      "Leveraging LinkedIn and GitHub to generate inbound opportunities.",
-      "Balancing core engineering rigor with business development fluency."
-    ]
-  },
-  {
-    id: "life-coaching",
-    title: "Life Coaching & Personal Growth",
-    category: "Coaching",
-    shortDesc: "Mindset mastery, discipline frameworks, and purpose-driven focus for high-performing young leaders.",
-    targetAudience: "Young Achievers, Student Leaders, Community Volunteers",
-    format: "Confidential 1-on-1 Mentorship",
-    duration: "60 minutes",
-    outcomes: [
-      "Goal-setting blueprints and daily execution habits.",
-      "Navigating burnout, academic pressure, and leadership stress.",
-      "Clarity on personal purpose and value creation."
-    ]
-  },
-  {
-    id: "product-marketing",
-    title: "Product Marketing",
-    category: "Marketing",
-    shortDesc: "Aligning technical product capabilities with market demand, customer personas, and go-to-market strategies.",
-    targetAudience: "Early-stage Startups, Student Entrepreneurs, College Cells",
-    format: "Advisory Sprint & Go-To-Market Workshop",
-    duration: "Custom Project Engagement",
-    outcomes: [
-      "Value proposition positioning and competitive battlecards.",
-      "Early adopter customer interviews and feedback loops.",
-      "Go-to-market launch playbooks based on campus and B2B validation."
-    ]
-  },
-  {
-    id: "digital-marketing",
-    title: "Digital Marketing & Brand Growth",
-    category: "Marketing",
-    shortDesc: "Data-driven organic growth, social brand positioning, and B2B lead generation campaigns.",
-    targetAudience: "Businesses, Academic Institutions, Creator Portfolios",
-    format: "Consulting / Campaign Strategy",
-    duration: "Sprint or Retainer",
-    outcomes: [
-      "LinkedIn thought leadership frameworks (proven with 8K+ follower base).",
-      "Sales Navigator query design and cold email workflows.",
-      "Funnel analytics and conversion rate optimization."
-    ]
-  },
-  {
-    id: "enterprise-content-mgmt",
-    title: "Enterprise Content Management",
+    id: "technical-content",
+    title: "Technical Content & Community",
     category: "Content",
-    shortDesc: "Structuring, organizing, and distributing knowledge assets across teams and customer portals.",
-    targetAudience: "Corporate Departments, Communities, Training Institutes",
-    format: "System Architecture & Content Audit",
+    shortDesc:
+      "Writing and content guidance for technical LinkedIn presence and developer community initiatives.",
+    targetAudience: "Students, Clubs, Early-stage Tech Teams",
+    format: "Advisory Session",
     duration: "Project-based",
     outcomes: [
-      "Standardized documentation hierarchies and searchable knowledge repositories.",
-      "Streamlined onboarding kits and team playbooks.",
-      "Integration of automated content pipelines."
-    ]
-  },
-  {
-    id: "ghost-writing",
-    title: "Ghost Writing & Executive Thought Leadership",
-    category: "Content",
-    shortDesc: "High-impact articles, LinkedIn essays, and speeches capturing executive voice and industry insight.",
-    targetAudience: "Founders, Tech Executives, Thought Leaders",
-    format: "Retainer / Per Article",
-    duration: "Milestone-based",
-    outcomes: [
-      "Authentic, compelling editorial pieces tailored for executive brand building.",
-      "Research-backed technical commentary on emerging AI and business trends.",
-      "Consistent publishing cadence that attracts enterprise leads and talent."
+      "Practical lessons from growing a LinkedIn audience to 10,000+ followers.",
+      "Clear, concise technical storytelling without hype.",
+      "Event planning frameworks from Dream Den Club (300+ participants across 2 events)."
     ]
   }
 ];
 
 export const SPEAKING_VENUES = [
   "Colleges & Universities",
-  "Schools & Pre-University Institutes",
-  "Tech Parks & Innovation Hubs",
-  "Open-Air Theatres & Cultural Stages",
-  "Corporate Events & Annual Conclaves",
-  "Meetups & National Hackathons"
+  "Tech Communities & Meetups",
+  "Workshops & Hackathons",
+  "Conferences & Panels"
 ];
 
 export const PROOF_METRICS = [
   {
-    title: "100+ Students Trained",
-    subtitle: "Dream Den GenAI Workshop",
-    description: "Conducted hands-on sessions introducing Generative AI, prompt engineering, and modern APIs."
+    title: "10,000+ Followers",
+    subtitle: "LinkedIn Technical Content",
+    description: "Technical content marketing on LinkedIn; freelancer, speaker and mentor."
   },
   {
-    title: "300+ Summit Participants",
-    subtitle: "Inter-College B-Plan Summit",
-    description: "Led a 12-member organizing committee coordinating multi-institution business competitions."
+    title: "300+ Participants",
+    subtitle: "Dream Den Club (CSE), RRCE",
+    description: "Planning and end-to-end execution of 2 club events as Student Community Manager."
   },
   {
-    title: "Marketing Head",
-    subtitle: "Dream Den Community",
-    description: "Spearheaded community growth, partner outreach, and vendor ecosystem onboarding."
+    title: "Chief Advisor",
+    subtitle: "Coding Club, RRCE",
+    description: "Mentoring core team members on technical initiatives and campus coding community."
   },
   {
-    title: "Top 5 Finalist",
-    subtitle: "Coding Ninjas Vibe2ship Hackathon",
-    description: "Built and pitched the Community Hero platform in 36 hours among 30+ regional teams."
+    title: "GDG & AIXchange",
+    subtitle: "Bengaluru Tech Communities",
+    description: "Member of GDG Bengaluru and volunteer at AIXchange Meetup Community."
   },
   {
-    title: "Public Speaker & Mentor",
-    subtitle: "Multi-Disciplinary Impact",
-    description: "Delivered sessions across colleges and youth forums inspiring engineering rigor and purpose."
+    title: "One World One Family",
+    subtitle: "Non-profit Member",
+    description: "Active member alongside regular participation at tech conferences and workshops."
   }
 ];
 
-// Structured placeholder for real testimonials (strictly no fabricated quotes)
 export interface TestimonialItem {
   id: string;
   name: string;
@@ -218,13 +151,13 @@ export interface TestimonialItem {
 }
 
 export const TESTIMONIALS: TestimonialItem[] = [
-  // TODO: Add authentic testimonials from event organizers, attendees, and mentors
   {
     id: "placeholder-1",
     name: "Event Organizers & Attendees",
-    role: "Campus & Corporate Leadership",
-    organization: "Colleges & Industry Forums",
-    quote: "Official feedback and verified endorsements from recent training programs and speaker keynotes will be featured here upon post-session survey sign-offs.",
+    role: "Campus & Community Leadership",
+    organization: "Colleges & Tech Meetups",
+    quote:
+      "Verified feedback and endorsements from event organizers and attendees will appear here after submission and review.",
     isPlaceholder: true
   }
 ];

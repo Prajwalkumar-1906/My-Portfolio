@@ -21,7 +21,7 @@ export function ValuesAndServiceBanner() {
             BEYOND THE CODE: VALUES & SERVICE
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mt-1">
-            Technology is most powerful when anchored in empathy, selfless service, and character. Rooted in values from Sathya Sai Grama, One World One Family, and Annapurna Trust.
+            Anchored in community and service: schooling at Sri Sathya Sai Loka Seva Vidya Kendra, member of One World One Family Mission (non-profit) and GDG Bengaluru, and volunteer at AIXchange Meetup Community.
           </p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export function ValuesAndServiceBanner() {
           </h3>
 
           <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed mb-6 font-normal drop-shadow">
-            From childhood values instilled at Sathya Sai Grama to leading Rs. 50,000+ local education fundraisers with One World One Family and volunteering with Annapurna Trust, service remains the compass behind every algorithmic model and platform I engineer.
+            From Class 10 at Sri Sathya Sai Loka Seva Vidya Kendra to volunteering at AIXchange Meetup Community and participating in One World One Family Mission (non-profit) and GDG Bengaluru, community remains central to my work.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

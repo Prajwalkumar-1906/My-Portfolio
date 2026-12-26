@@ -1,200 +1,95 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
-import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useState, Suspense } from "react";
 import {
   Download,
-  Briefcase,
-  Layers,
   Award,
-  GraduationCap,
-  Sparkles,
   Copy,
   Check,
   Calendar,
-  Mail,
-  Film,
+  BookOpen,
   ExternalLink,
-  ChevronRight,
-  Filter
+  Code2,
+  Users
 } from "lucide-react";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { Billboard } from "@/components/billboard/Billboard";
 import { NetflixRow, RowCardItem } from "@/components/rows/NetflixRow";
-import { Top10Row, Top10Item } from "@/components/rows/Top10Row";
 import { SkillGlobe } from "@/components/3d/SkillGlobe";
 import { DetailModal, ModalDetails } from "@/components/modals/DetailModal";
 import { SkimModeModal } from "@/components/modals/SkimModeModal";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { JobFitAnalyzer } from "@/components/recruiter/JobFitAnalyzer";
-import { RoleFitFinder } from "@/components/recruiter/RoleFitFinder";
 import { DualResumeSection } from "@/components/recruiter/DualResumeSection";
-import { BrandIcons } from "@/components/ui/BrandIcons";
+import { BrandIcons, Github } from "@/components/ui/BrandIcons";
 
-import { PROFILE } from "@/data/profile";
-import { EXPERIENCES } from "@/data/experience";
-import { PROJECTS, ProjectItem } from "@/data/projects";
+import {
+  PROFILE,
+  RESUME_FILE_NAME,
+  RESUME_LAST_UPDATED,
+  RESUME_PDF_PATH
+} from "@/data/profile";
+import { EXPERIENCES, LEADERSHIP } from "@/data/experience";
+import { FEATURED_PROJECTS, OTHER_PROJECTS, ProjectItem } from "@/data/projects";
 import { SKILL_CATEGORIES } from "@/data/skills";
-import { EDUCATION, CERTIFICATIONS, ACHIEVEMENTS } from "@/data/education";
+import {
+  EDUCATION,
+  CERTIFICATIONS,
+  ACHIEVEMENTS,
+  PUBLICATIONS
+} from "@/data/education";
 import { sound } from "@/lib/sound";
 
 function RecruiterContent() {
-  const searchParams = useSearchParams();
-  const seasonParam = searchParams.get("season");
-
-  // Role track toggle (Season 1 vs Season 2)
-  const [activeSeason, setActiveSeason] = useState<'aiml' | 'data_ba'>('aiml');
   const [selectedModalItem, setSelectedModalItem] = useState<ModalDetails | null>(null);
   const [isSkimModeOpen, setIsSkimModeOpen] = useState(false);
   const [selectedSkillFilter, setSelectedSkillFilter] = useState<string | null>(null);
   const [prefilledContactMessage, setPrefilledContactMessage] = useState("");
   const [copiedPitch, setCopiedPitch] = useState(false);
 
-  useEffect(() => {
-    if (seasonParam === "data_ba" || seasonParam === "season2") {
-      setActiveSeason("data_ba");
-    } else if (seasonParam === "aiml" || seasonParam === "season1") {
-      setActiveSeason("aiml");
-    }
-  }, [seasonParam]);
+  const openProjectModal = (p: ProjectItem) => {
+    setSelectedModalItem({
+      id: p.id,
+      title: p.title,
+      subtitle: p.subtitle,
+      category: p.category.toUpperCase(),
+      description: p.description,
+      problem: p.problem,
+      approach: p.approach,
+      results: p.results,
+      whatILearned: p.whatILearned,
+      technologies: p.technologies,
+      keyFeatures: p.keyFeatures,
+      metrics: p.metrics,
+      githubUrl: p.githubUrl,
+      liveUrl: p.liveUrl,
+      architectureDiagram: p.architectureDiagram
+    });
+  };
 
-  const currentTrack = PROFILE.tracks.find((t) => t.id === activeSeason)!;
-
-  // Filter projects by active season track and optional skill filter
-  const displayedProjects = PROJECTS.filter((p) => {
-    const matchTrack = p.track === activeSeason || p.track === "both";
-    if (!selectedSkillFilter) return matchTrack;
-    return (
-      matchTrack &&
-      p.technologies.some((t) =>
-        t.toLowerCase().includes(selectedSkillFilter.toLowerCase())
+  const filteredFeatured = selectedSkillFilter
+    ? FEATURED_PROJECTS.filter((p) =>
+        p.technologies.some((t) =>
+          t.toLowerCase().includes(selectedSkillFilter.toLowerCase())
+        )
       )
-    );
-  });
+    : FEATURED_PROJECTS;
 
-  // Top 10 Reasons to Hire Me
-  const top10Reasons: Top10Item[] = [
-    {
-      rank: 1,
-      title: "AI Intern @ ABB",
-      category: "Industrial ML",
-      description: "Contributing to production AI/ML solutions, exploratory data analysis, and industrial automation models in Bengaluru.",
-      badge: "Industry Proven",
-      image: "/assets/webp/ABB_Office.webp"
-    },
-    {
-      rank: 2,
-      title: "PlaceWise: Explainable AI",
-      category: "Flagship AI",
-      description: "Built fair and transparent placement prediction with SHAP local explanations and Fairlearn bias mitigation. 80%+ CI test coverage.",
-      badge: "Zero Bias"
-    },
-    {
-      rank: 3,
-      title: "Chukta Settlement Engine",
-      category: "Full-Stack Architecture",
-      description: "High-concurrency expense minimization using greedy max-heap & bitmask-DP with strict integer paise financial precision.",
-      badge: "Algorithmic Precision"
-    },
-    {
-      rank: 4,
-      title: "CSE Graduating 2027",
-      category: "Academic Rigor",
-      description: "Final-year Computer Science Engineering scholar at RRCE Bengaluru with 7.7/10 CGPA across ML, DSA, DBMS, and OS.",
-      badge: "RRCE Bengaluru",
-      image: "/assets/webp/RRCE.webp"
-    },
-    {
-      rank: 5,
-      title: "Galaxy Systems B2B Traction",
-      category: "Business Dev & Analytics",
-      description: "Delivered 150+ leads/month via Sales Navigator (+12% pipeline) and client pitch decks yielding +20% proposal conversion.",
-      badge: "+20% Conversion"
-    },
-    {
-      rank: 6,
-      title: "5 Regional Languages",
-      category: "Communication",
-      description: "Fluent communicator in English, Hindi, Kannada, Telugu, and Marathi, enabling seamless cross-team collaboration.",
-      badge: "Multilingual"
-    },
-    {
-      rank: 7,
-      title: "Top 5 Hackathon Finalist",
-      category: "High-Pressure Delivery",
-      description: "Ranked Top 5 of 30+ teams at the Coding Ninjas Vibe2ship Hackathon, prototyping the Community Hero platform in 36 hours.",
-      badge: "Vibe2ship Finalist"
-    },
-    {
-      rank: 8,
-      title: "Certified by Anthropic, Google & NVIDIA",
-      category: "Credentials",
-      description: "Certified in Anthropic AI Fluency, Google Gemini Enterprise, NVIDIA Jetson AI, and Oracle Cloud Infrastructure.",
-      badge: "Multi-Certified"
-    },
-    {
-      rank: 9,
-      title: "Leadership at Dream Den",
-      category: "Community & Mentorship",
-      description: "Trained 100+ students in hands-on GenAI workshops and directed a 12-member team for an inter-college summit with 300+ participants.",
-      badge: "100+ Trained"
-    },
-    {
-      rank: 10,
-      title: "Social Impact Coordinator",
-      category: "Character & Values",
-      description: "Coordinated volunteer drives raising over Rs. 50,000 for local children's education with One World One Family and Annapurna Trust.",
-      badge: "Values Driven"
-    }
-  ];
-
-  // Convert projects to RowCardItem
-  const projectRowCards: RowCardItem[] = displayedProjects.map((p) => ({
-    id: p.id,
-    title: p.title,
-    subtitle: p.subtitle,
-    category: p.category.toUpperCase(),
-    badge: p.inProgress ? "In Progress" : p.featured ? "Featured" : undefined,
-    tags: p.technologies,
-    githubUrl: p.githubUrl,
-    onSelect: () => {
-      setSelectedModalItem({
-        id: p.id,
-        title: p.title,
-        subtitle: p.subtitle,
-        category: p.category.toUpperCase(),
-        description: p.description,
-        problem: p.problem,
-        approach: p.approach,
-        results: p.results,
-        whatILearned: p.whatILearned,
-        technologies: p.technologies,
-        keyFeatures: p.keyFeatures,
-        metrics: p.metrics,
-        githubUrl: p.githubUrl,
-        liveUrl: p.liveUrl,
-        architectureDiagram: p.architectureDiagram
-      });
-    }
-  }));
-
-  // Experience Row Cards
   const experienceRowCards: RowCardItem[] = EXPERIENCES.map((exp) => ({
     id: exp.id,
     title: `${exp.role} &bull; ${exp.company}`,
     subtitle: `${exp.period} &bull; ${exp.location}`,
     category: exp.type,
     image: exp.image,
-    badge: exp.company === "ABB" ? "Current Role" : undefined,
+    badge: exp.period,
     tags: exp.badges,
     externalUrl: exp.website,
     onSelect: () => {
       setSelectedModalItem({
         id: exp.id,
         title: `${exp.role} @ ${exp.company}`,
-        subtitle: `${exp.period} | ${exp.location} | ${exp.type}`,
+        subtitle: `${exp.period} | ${exp.location}`,
         category: "EXPERIENCE",
         image: exp.image,
         description: exp.description.join(" "),
@@ -205,7 +100,6 @@ function RecruiterContent() {
     }
   }));
 
-  // Education Row Cards
   const educationRowCards: RowCardItem[] = EDUCATION.map((edu) => ({
     id: edu.id,
     title: edu.institution,
@@ -218,13 +112,13 @@ function RecruiterContent() {
       setSelectedModalItem({
         id: edu.id,
         title: edu.institution,
-        subtitle: `${edu.degree} (${edu.period}) &bull; ${edu.grade || ''}`,
+        subtitle: `${edu.degree} (${edu.period}) &bull; ${edu.grade}`,
         category: "EDUCATION",
         image: edu.image,
-        description: `Enrolled in ${edu.field}. Coursework highlights: ${
-          edu.coursework ? edu.coursework.join(", ") : "Comprehensive curriculum"
-        }.`,
-        keyFeatures: edu.coursework || [],
+        description: edu.coursework
+          ? `${edu.degree} in ${edu.field}. Relevant coursework: ${edu.coursework.join(", ")}.`
+          : `${edu.degree} (${edu.grade}).`,
+        keyFeatures: edu.coursework || [edu.grade, edu.period],
         externalUrl: edu.website
       });
     }
@@ -235,10 +129,11 @@ function RecruiterContent() {
       const list = JSON.parse(localStorage.getItem("pkm_my_list") || "[]");
       const listNames = list.join(", ");
       setPrefilledContactMessage(
-        `Hi Prajwal, I'm reaching out after shortlisting your portfolio on your Recruiter page. We are interested in your profile for a full-time role! [Saved items: ${listNames || 'General Recruiter Interest'}]`
+        `Hi Prajwal, I'm reaching out from your Recruiter page regarding a Software Engineer / AI/ML Engineer opportunity.${
+          listNames ? ` [Saved items: ${listNames}]` : ""
+        }`
       );
-      const contactEl = document.getElementById("recruiter-contact");
-      contactEl?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("recruiter-contact")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -253,12 +148,16 @@ function RecruiterContent() {
     <div className="min-h-screen bg-[#141414] text-white">
       <Navbar />
 
-      {/* Billboard Hero */}
       <Billboard
-        title="Prajwalkumar Madiwal"
-        subtitle={currentTrack.roleTitle}
-        description={currentTrack.summary}
-        badges={["Open to Work", "Bengaluru, India", "Graduating 2027", "AI Intern @ ABB"]}
+        title={PROFILE.fullName}
+        subtitle={PROFILE.title}
+        description={PROFILE.summary}
+        badges={[
+          "Graduating 2027",
+          "Bengaluru, India",
+          "Project Intern @ ABB (Sep–Dec 2026)",
+          "Published Researcher"
+        ]}
         playText="Explore Projects"
         onPlayClick={() => {
           document.getElementById("recruiter-projects")?.scrollIntoView({ behavior: "smooth" });
@@ -267,8 +166,8 @@ function RecruiterContent() {
         extraActions={
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href={currentTrack.resumePdf}
-              download={currentTrack.resumeFileName}
+              href={RESUME_PDF_PATH}
+              download={RESUME_FILE_NAME}
               onClick={() => sound.playSelect()}
               className="flex items-center gap-2 px-5 py-3 rounded-lg bg-[#E50914] hover:bg-[#f40612] text-white font-bold text-sm shadow-xl transition-all"
             >
@@ -286,82 +185,27 @@ function RecruiterContent() {
         }
       />
 
-      {/* Season Track Selector (Role Switcher) */}
-      <section className="px-4 sm:px-6 lg:px-12 py-6 border-y border-white/5 bg-[#101010]/90 sticky top-16 z-30 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-bebas text-xl text-zinc-300 uppercase tracking-wider flex items-center gap-2">
-              <Film className="w-5 h-5 text-[#E50914]" />
-              Select Role Season:
-            </span>
-
-            <div className="flex items-center gap-2 p-1 bg-black/60 rounded-xl border border-white/10">
-              <button
-                onClick={() => {
-                  sound.playSelect();
-                  setActiveSeason("aiml");
-                }}
-                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  activeSeason === "aiml"
-                    ? "bg-[#E50914] text-white shadow-lg shadow-[#E50914]/40"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Season 1: AI/ML & Full-Stack
-              </button>
-
-              <button
-                onClick={() => {
-                  sound.playSelect();
-                  setActiveSeason("data_ba");
-                }}
-                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                  activeSeason === "data_ba"
-                    ? "bg-[#FF6A00] text-black shadow-lg shadow-[#FF6A00]/40"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Season 2: Data & Business Analyst
-              </button>
-            </div>
-          </div>
-
-          {/* Quick Dual Download */}
-          <div className="flex items-center gap-3">
-            <a
-              href="/resumes/Prajwalkumar_Madiwal_Complete_Portfolio.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10"
-            >
-              <Download className="w-3.5 h-3.5 text-[#E50914]" />
-              <span>Download Both Tracks (Combined PDF)</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Recruiter At-A-Glance "Hire Me" Quick Card */}
+      {/* Recruiter Quick Card */}
       <section className="px-4 sm:px-6 lg:px-12 py-8 max-w-7xl mx-auto">
         <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#1a1a1a] via-[#121212] to-[#181818] border border-white/10 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/50 text-[11px] font-bold tracking-wider uppercase">
-                Ready for Immediate Hire
+                Final-year CSE Student &bull; Graduating 2027
               </span>
               <span className="text-xs text-zinc-400">
-                Target Grad: 2027 (Final Year B.E. CSE)
+                Resume Updated: {RESUME_LAST_UPDATED}
               </span>
             </div>
 
-            <h3 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide">
-              Preferred Target Roles
-            </h3>
+            <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide">
+              Target Roles
+            </h2>
 
             <div className="flex flex-wrap gap-2">
-              {currentTrack.preferredRoles.map((role, i) => (
+              {PROFILE.preferredRoles.map((role) => (
                 <span
-                  key={i}
+                  key={role}
                   className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white tracking-wide"
                 >
                   {role}
@@ -372,21 +216,20 @@ function RecruiterContent() {
             <div className="text-xs text-zinc-300 leading-relaxed max-w-2xl">
               <span className="text-zinc-400">Languages Spoken:</span>{" "}
               {PROFILE.languages.join(", ")} &bull;{" "}
-              <span className="text-zinc-400">Base Location:</span> Bengaluru, Karnataka (Open to Relocation / Remote).
+              <span className="text-zinc-400">Location:</span> {PROFILE.location}
             </div>
 
-            {/* Direct Recruiter Social Profiles */}
-            <div className="pt-2 flex items-center gap-3">
-              <span className="text-xs font-semibold text-zinc-400">Fast Connect:</span>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <span className="text-xs font-semibold text-zinc-400">Connect:</span>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-[#0077b5]/20 hover:text-[#0077b5] border border-white/10 text-xs text-zinc-300 transition-colors"
-                title="LinkedIn (8K+ Followers)"
+                title="LinkedIn (10,000+ Followers)"
               >
                 <BrandIcons.Linkedin className="w-3.5 h-3.5" />
-                <span>LinkedIn</span>
+                <span>LinkedIn (10,000+)</span>
               </a>
               <a
                 href={PROFILE.github}
@@ -417,7 +260,7 @@ function RecruiterContent() {
               className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-white flex items-center justify-center gap-2 transition-colors"
             >
               {copiedPitch ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-[#E50914]" />}
-              <span>{copiedPitch ? "Elevator Pitch Copied!" : "Copy Elevator Pitch"}</span>
+              <span>{copiedPitch ? "Summary Copied!" : "Copy Summary Pitch"}</span>
             </button>
 
             <button
@@ -428,71 +271,266 @@ function RecruiterContent() {
               className="w-full py-3 px-4 rounded-xl bg-[#E50914] hover:bg-[#f40612] text-white font-bold text-xs uppercase tracking-wider shadow-lg transition-colors flex items-center justify-center gap-2"
             >
               <Calendar className="w-4 h-4" />
-              <span>Schedule an Interview / Connect</span>
+              <span>Contact / Schedule Interview</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Role Fit Finder (Mini Quiz routing to Season 1 or Season 2) */}
-      <section className="px-4 sm:px-6 lg:px-12 py-4 max-w-7xl mx-auto">
-        <RoleFitFinder onSelectSeason={(season) => setActiveSeason(season)} />
-      </section>
-
-      {/* Job Fit Analyzer (Paste JD, Grounded Gemini AI Matching) */}
-      <section className="px-4 sm:px-6 lg:px-12 py-4 max-w-7xl mx-auto">
-        <JobFitAnalyzer />
-      </section>
-
-      {/* Dual Resume Versions with Last-Updated Date & QR Codes */}
+      {/* Single Resume & QR Section */}
       <DualResumeSection />
 
-      {/* Top 10 Reasons to Hire Prajwal */}
-      <Top10Row
-        title="Top 10 Reasons to Hire Prajwal"
-        subtitle="Ranked factual proof points across industrial ML, systems engineering, and commercial impact."
-        items={top10Reasons}
-      />
-
-      {/* Work Experience Row */}
+      {/* Internship Experience */}
       <div id="recruiter-experience">
         <NetflixRow
-          title="Work Experience & Internships"
-          subtitle="ABB, Karnataka Social Service Trust, Galaxy Systems, and Dream Den Community"
+          title="Internship Experience"
+          subtitle="Project Intern | ABB, Bengaluru (Sep 2026 – Dec 2026)"
           items={experienceRowCards}
           aspectRatio="backdrop"
         />
       </div>
 
-      {/* Projects Row */}
-      <div id="recruiter-projects">
-        <NetflixRow
-          title={`${currentTrack.seasonLabel} Featured Projects`}
-          subtitle={`Curated engineering pipelines for ${currentTrack.roleTitle}`}
-          items={projectRowCards}
-          aspectRatio="backdrop"
-        />
-      </div>
-
-      {/* 3D Skills Universe Section */}
-      <section className="px-4 sm:px-6 lg:px-12 py-10 max-w-7xl mx-auto">
-        <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      {/* Featured Projects (PlaceWise, Chukta, PrepPilot) */}
+      <section id="recruiter-projects" className="px-4 sm:px-6 lg:px-12 py-10 max-w-7xl mx-auto">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide">
-              3D Skills Universe & Technology Stack
+            <span className="text-xs font-mono font-bold text-[#E50914] uppercase tracking-widest">
+              Featured Work
+            </span>
+            <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mt-1">
+              FEATURED PROJECTS
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400">
-              Interactive 3D tag sphere. Click any skill to inspect projects or filter the view.
+              PlaceWise, Chukta, and PrepPilot — click any project for problem, approach, architecture, and results.
             </p>
           </div>
 
           {selectedSkillFilter && (
             <button
               onClick={() => setSelectedSkillFilter(null)}
-              className="text-xs px-3 py-1 rounded-full bg-[#E50914] text-white font-semibold flex items-center gap-1.5"
+              className="text-xs px-3 py-1 rounded-full bg-[#E50914] text-white font-semibold self-start sm:self-auto"
             >
-              <span>Filter: {selectedSkillFilter}</span>
-              <span>&times; Clear</span>
+              Filter: {selectedSkillFilter} &times; Clear
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {(filteredFeatured.length > 0 ? filteredFeatured : FEATURED_PROJECTS).map((p) => (
+            <article
+              key={p.id}
+              className="p-6 rounded-2xl bg-[#181818] border border-white/10 hover:border-[#E50914]/60 transition-all flex flex-col justify-between shadow-xl"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <span className="px-2 py-0.5 rounded bg-[#E50914]/15 border border-[#E50914]/30 text-[#E50914] text-[10px] font-bold uppercase tracking-wider">
+                      Featured
+                    </span>
+                    <h3 className="font-bebas text-3xl text-white tracking-wide mt-2">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs text-zinc-300 font-medium">{p.subtitle}</p>
+                  </div>
+                  {p.githubUrl && (
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 rounded-lg bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white transition-colors"
+                      aria-label={`${p.title} GitHub repository`}
+                      title="View on GitHub"
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+
+                <ul className="space-y-2 text-xs text-zinc-300 leading-relaxed mt-3">
+                  {p.results.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E50914] mt-1.5 flex-shrink-0" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5 mt-4">
+                  {p.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                onClick={() => {
+                  sound.playSelect();
+                  openProjectModal(p);
+                }}
+                className="mt-5 w-full py-2.5 rounded-lg bg-white/10 hover:bg-[#E50914] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                Inspect Case Study &amp; Architecture
+              </button>
+            </article>
+          ))}
+        </div>
+
+        {/* Smaller Other Projects List */}
+        <div className="mt-10 pt-8 border-t border-white/10">
+          <h3 className="font-bebas text-2xl text-zinc-200 tracking-wide mb-3 flex items-center gap-2">
+            <Code2 className="w-5 h-5 text-zinc-400" />
+            <span>Other Projects</span>
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {OTHER_PROJECTS.map((p) => (
+              <div
+                key={p.id}
+                className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/25 transition-colors flex items-center justify-between gap-4"
+              >
+                <button
+                  onClick={() => {
+                    sound.playSelect();
+                    openProjectModal(p);
+                  }}
+                  className="text-left min-w-0 flex-1"
+                >
+                  <div className="font-semibold text-sm text-white truncate">{p.title}</div>
+                  <div className="text-xs text-zinc-400 truncate">{p.subtitle}</div>
+                </button>
+                {p.githubUrl && (
+                  <a
+                    href={p.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg bg-black/40 hover:bg-white/15 text-zinc-300 hover:text-white flex-shrink-0 transition-colors"
+                    aria-label={`${p.title} GitHub`}
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Publication Section */}
+      <section id="publication" className="px-4 sm:px-6 lg:px-12 py-10 max-w-7xl mx-auto">
+        <div className="mb-6">
+          <span className="text-xs font-mono font-bold text-[#E50914] uppercase tracking-widest">
+            Peer-Reviewed Research
+          </span>
+          <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mt-1">
+            PUBLICATION
+          </h2>
+        </div>
+
+        {PUBLICATIONS.map((pub) => (
+          <article
+            key={pub.id}
+            className="p-6 sm:p-8 rounded-2xl bg-[#181818] border border-white/10 shadow-xl space-y-4"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="max-w-4xl">
+                <div className="flex items-center gap-2 text-xs text-[#E50914] font-mono font-semibold mb-2">
+                  <BookOpen className="w-4 h-4" />
+                  <span>{pub.journal}, {pub.volumeIssuePages}, {pub.date}</span>
+                </div>
+                <h3 className="text-lg sm:text-2xl font-semibold text-white leading-snug">
+                  {pub.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-300 mt-2">
+                  {pub.authors}
+                </p>
+              </div>
+
+              <a
+                href={pub.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#b20710] text-white text-xs font-bold uppercase tracking-wider transition-colors flex-shrink-0"
+              >
+                <span>DOI: {pub.doi}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <ul className="space-y-2 text-xs sm:text-sm text-zinc-300 pt-2 border-t border-white/5">
+              {pub.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E50914] mt-2 flex-shrink-0" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      {/* Leadership Section */}
+      <section id="leadership" className="px-4 sm:px-6 lg:px-12 py-10 max-w-7xl mx-auto">
+        <div className="mb-6">
+          <span className="text-xs font-mono font-bold text-[#E50914] uppercase tracking-widest">
+            Campus Communities
+          </span>
+          <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mt-1">
+            LEADERSHIP
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {LEADERSHIP.map((item) => (
+            <div
+              key={item.id}
+              className="p-6 rounded-2xl bg-[#181818] border border-white/10 shadow-xl space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs text-zinc-400 font-mono">
+                <span className="flex items-center gap-1.5 text-[#E50914] font-semibold">
+                  <Users className="w-4 h-4" />
+                  {item.company}
+                </span>
+                <span>{item.period}</span>
+              </div>
+              <h3 className="font-bebas text-2xl sm:text-3xl text-white tracking-wide">
+                {item.role}
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                {item.description.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Job Fit Analyzer */}
+      <section className="px-4 sm:px-6 lg:px-12 py-6 max-w-7xl mx-auto">
+        <JobFitAnalyzer />
+      </section>
+
+      {/* 3D Skills Universe & Technical Skills */}
+      <section className="px-4 sm:px-6 lg:px-12 py-10 max-w-7xl mx-auto">
+        <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide">
+              TECHNICAL SKILLS &amp; 3D UNIVERSE
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400">
+              Click any skill to filter featured projects.
+            </p>
+          </div>
+          {selectedSkillFilter && (
+            <button
+              onClick={() => setSelectedSkillFilter(null)}
+              className="text-xs px-3 py-1 rounded-full bg-[#E50914] text-white font-semibold"
+            >
+              Filter: {selectedSkillFilter} &times; Clear
             </button>
           )}
         </div>
@@ -505,7 +543,6 @@ function RecruiterContent() {
             />
           </div>
 
-          {/* Grouped Chips (Rating-free per instructions) */}
           <div className="lg:col-span-6 space-y-4 max-h-[460px] overflow-y-auto pr-2">
             {SKILL_CATEGORIES.map((cat) => (
               <div key={cat.id} className="p-4 rounded-xl bg-white/5 border border-white/5">
@@ -513,9 +550,9 @@ function RecruiterContent() {
                   {cat.name}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {cat.skills.map((s, idx) => (
+                  {cat.skills.map((s) => (
                     <button
-                      key={idx}
+                      key={s.name}
                       onClick={() => {
                         sound.playSelect();
                         setSelectedSkillFilter(s.name);
@@ -538,24 +575,24 @@ function RecruiterContent() {
         </div>
       </section>
 
-      {/* Education Row with Real Institution Photos */}
+      {/* Education Row */}
       <NetflixRow
-        title="Education Credentials & Campus Roots"
-        subtitle="Rajarajeswari College of Engineering (RRCE), Tungal PU College, Sathya Sai Grama"
+        title="Education"
+        subtitle="Rajarajeswari College of Engineering, Tungal PU Science College, Sri Sathya Sai Loka Seva Vidya Kendra"
         items={educationRowCards}
         aspectRatio="backdrop"
       />
 
-      {/* Certifications & Badges Row */}
+      {/* Certifications */}
       <section className="px-4 sm:px-6 lg:px-12 py-10 max-w-7xl mx-auto">
         <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mb-1">
-          Verified Industry Certifications
+          CERTIFICATIONS
         </h2>
         <p className="text-xs sm:text-sm text-zinc-400 mb-6">
-          Anthropic, Google, NVIDIA, Oracle, Salesforce & Macquarie University
+          Google, Anthropic, NVIDIA &amp; upGrad
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {CERTIFICATIONS.map((cert) => (
             <div
               key={cert.id}
@@ -565,33 +602,43 @@ function RecruiterContent() {
                 <span className="text-[10px] uppercase font-bold tracking-wider text-red-500">
                   {cert.issuer}
                 </span>
-                <h4 className="font-semibold text-white text-xs sm:text-sm mt-1 leading-snug">
+                <h3 className="font-semibold text-white text-xs sm:text-sm mt-1 leading-snug">
                   {cert.title}
-                </h4>
+                </h3>
               </div>
-              <div className="mt-4 flex items-center justify-between text-[11px] text-zinc-400">
-                <span>{cert.category} Track</span>
-                {cert.year && <span className="font-mono">{cert.year}</span>}
+              <div className="mt-4 text-[11px] text-zinc-400">
+                {cert.category}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Structured Recommendations / Testimonials Placeholder */}
+      {/* Achievements & Community */}
       <section className="px-4 sm:px-6 lg:px-12 py-8 max-w-7xl mx-auto">
-        <div className="p-6 rounded-2xl bg-white/5 border border-dashed border-white/20 text-center">
-          <Award className="w-8 h-8 text-zinc-500 mx-auto mb-2" />
-          <h4 className="font-bebas text-2xl text-zinc-300">
-            Professional Endorsements & Recommendations
-          </h4>
-          <p className="text-xs text-zinc-400 max-w-md mx-auto mt-1">
-            Endorsements from mentors at ABB, KSST, and collegiate faculties will appear here once submitted.
-          </p>
+        <h2 className="font-bebas text-3xl sm:text-4xl text-white tracking-wide mb-6">
+          ACHIEVEMENTS &amp; COMMUNITY
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {ACHIEVEMENTS.map((a) => (
+            <div
+              key={a.id}
+              className="p-5 rounded-xl bg-[#181818] border border-white/10 space-y-2"
+            >
+              <div className="flex items-center gap-2 text-[#E50914]">
+                <Award className="w-4 h-4" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider">
+                  {a.subtitle}
+                </span>
+              </div>
+              <h3 className="font-bebas text-2xl text-white tracking-wide">{a.title}</h3>
+              <p className="text-xs text-zinc-300 leading-relaxed">{a.description}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Recruiter Contact Form Section */}
+      {/* Contact */}
       <section id="recruiter-contact" className="px-4 sm:px-6 lg:px-12 py-16 max-w-5xl mx-auto">
         <ContactForm
           defaultPurpose="Hiring"
@@ -601,7 +648,6 @@ function RecruiterContent() {
 
       <Footer />
 
-      {/* Modals */}
       <DetailModal
         item={selectedModalItem}
         onClose={() => setSelectedModalItem(null)}

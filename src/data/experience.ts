@@ -6,7 +6,6 @@ export interface ExperienceItem {
   period: string;
   type: string;
   description: string[];
-  track: 'both' | 'aiml' | 'data_ba';
   website?: string;
   image?: string;
   badges: string[];
@@ -15,65 +14,47 @@ export interface ExperienceItem {
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "abb",
-    role: "AI Intern",
+    role: "Project Intern",
     company: "ABB",
-    location: "Bengaluru, India",
-    period: "Sep 2026 - Present",
-    type: "Stipend-based Internship",
+    location: "Bengaluru",
+    period: "Sep 2026 – Dec 2026",
+    type: "Internship Experience",
     description: [
-      "Contribute to AI/ML solutions for complex industrial and automation use cases.",
-      "Conduct end-to-end data preprocessing, exploratory data analysis (EDA), and machine learning model development.",
-      "Explore integrating state-of-the-art AI into industrial workflows for operational process optimisation.",
-      "Collaborate with senior engineering and research teams to evaluate, benchmark, and deploy technical approaches."
+      "Developed a full-stack predictive maintenance dashboard using React, FastAPI and PostgreSQL, enabling engineers to monitor equipment health in one place.",
+      "Built an anomaly detection model using Python and Scikit-learn, applying feature engineering and model tuning to strengthen equipment fault detection.",
+      "Collaborated with the IntegrateP team to integrate the model through REST APIs, using Git and Agile sprints."
     ],
-    track: "aiml",
     website: "https://www.abb.com/global/en",
     image: "/assets/webp/ABB_Office.webp",
-    badges: ["AI/ML", "Industrial Automation", "EDA", "Model Deployment"]
+    badges: ["React", "FastAPI", "PostgreSQL", "Python", "Scikit-learn", "REST APIs", "Agile"]
+  }
+];
+
+export const LEADERSHIP: ExperienceItem[] = [
+  {
+    id: "dream-den-club",
+    role: "Student Community Manager",
+    company: "Dream Den Club (CSE), RRCE",
+    location: "Bengaluru",
+    period: "May 2026 – Present",
+    type: "Leadership",
+    description: [
+      "Spearheaded planning and end-to-end execution of 2 club events with 300+ participants, covering logistics, team responsibilities and engagement."
+    ],
+    image: "/assets/webp/RRCE.webp",
+    badges: ["2 Club Events", "300+ Participants", "Event Execution", "Community Leadership"]
   },
   {
-    id: "ksst",
-    role: "AICTE Trainee, AI & ML",
-    company: "Karnataka Social Service Trust (NGO)",
-    location: "Remote",
-    period: "Sep 2026 - Present",
-    type: "AICTE Government Recognized Traineeship",
+    id: "coding-club",
+    role: "Chief Advisor",
+    company: "Coding Club, RRCE",
+    location: "Bengaluru",
+    period: "Nov 2026 – Present",
+    type: "Leadership",
     description: [
-      "Applied machine learning, predictive data models, and statistical analysis to community empowerment and welfare initiatives.",
-      "Assisted in cleaning, structuring, and deriving actionable insights from regional social impact datasets."
+      "Mentor core team members and advise on planning and execution of technical initiatives to build an active campus coding community."
     ],
-    track: "both",
-    badges: ["AICTE", "Social Impact Data", "Data Wrangling", "Machine Learning"]
-  },
-  {
-    id: "galaxy-systems",
-    role: "Business Development Intern",
-    company: "Galaxy Systems",
-    location: "Hybrid / Bengaluru",
-    period: "Oct 2025 - Present",
-    type: "Part-time (Family Dealer Business)",
-    description: [
-      "Generated 150+ verified high-intent B2B leads/month utilizing LinkedIn Sales Navigator and structured cold email cadences (+12% expansion in sales pipeline).",
-      "Engineered comprehensive competitor benchmarking intelligence reports to identify key market opportunities.",
-      "Authored 10+ custom client pitch decks, boosting meeting-to-proposal conversion rates by +20%.",
-      "Built automated weekly performance tracking summaries, KPI scorecards, and dashboards in MS Excel."
-    ],
-    track: "data_ba",
-    badges: ["Lead Generation", "Sales Navigator", "Pitch Decks", "Excel Dashboards", "+20% Conversion"]
-  },
-  {
-    id: "dream-den",
-    role: "Sales & Market Research Intern",
-    company: "Dream Den Community",
-    location: "College Enterprise Cell, Bengaluru",
-    period: "May 2026 - Present",
-    type: "Enterprise Cell Internship",
-    description: [
-      "Conducted extensive primary qualitative and quantitative market research with 200+ student & faculty respondents for a campus food-delivery concept.",
-      "Directly negotiated with and successfully onboarded 15 local vendor partners onto the pilot network.",
-      "Produced a data-backed market analysis report that shaped product pricing, delivery corridors, and go-to-market rollout."
-    ],
-    track: "data_ba",
-    badges: ["Market Research", "200+ Survey Sample", "15 Vendor Onboarding", "Go-To-Market"]
+    image: "/assets/webp/RRCE.webp",
+    badges: ["Mentorship", "Technical Initiatives", "Campus Coding Community"]
   }
 ];
